@@ -2,26 +2,23 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'GeekApi 文档',
-  description: 'GeekApi 用户手册与接入指南',
+  title: '文档中心',
+  description: '产品使用、开发接入与相关资料',
   base: '/',
   cleanUrls: true,
   srcExclude: ['content/**'],
   lastUpdated: true,
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
   ],
   themeConfig: {
-    siteTitle: 'GeekApi 文档',
+    siteTitle: '文档中心',
+    aside: 'left',
     nav: [
-      { text: '用户手册', link: '/' },
-      { text: 'GeekApi 控制台', link: 'https://geekapi.cc/' },
-    ],
-    sidebar: [
-      {
-        text: '使用文档',
-        items: [{ text: 'GeekApi 用户手册', link: '/' }],
-      },
+      { text: '用户手册', link: '/', activeMatch: '^/$' },
+      { text: '接口文档', link: '/reference/', activeMatch: '^/reference/' },
+      { text: '控制台', link: 'https://geekapi.cc/' },
     ],
     outline: {
       level: [2, 3],
@@ -47,6 +44,9 @@ export default defineConfig({
     docFooter: {
       prev: '上一篇',
       next: '下一篇',
+    },
+    footer: {
+      copyright: '© 2026 GeekApi. All rights reserved.',
     },
     lastUpdated: {
       text: '最后更新于',

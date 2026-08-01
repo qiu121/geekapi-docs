@@ -9,6 +9,63 @@
   max-width: 900px;
 }
 
+/*
+ * VitePress 默认到 1280px 才显示正文目录。文档在中等宽度窗口中仍有
+ * 足够的双栏空间，因此提前显示左侧目录；手机宽度继续使用折叠菜单。
+ */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .VPLocalNav {
+    display: none;
+  }
+
+  .VPContent:not(.is-home) {
+    padding-top: var(--vp-nav-height);
+  }
+
+  .VPDoc > .container {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .VPDoc > .container > .aside.left-aside {
+    display: block;
+    order: 1;
+    flex: 0 0 200px;
+    padding-right: 24px;
+    padding-left: 0;
+    width: 200px;
+    max-width: 200px;
+    align-self: stretch;
+  }
+
+  .VPDoc > .container > .aside .aside-container {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 24px);
+    padding-top: 0;
+    width: 176px;
+    height: calc(100vh - var(--vp-nav-height) - 48px);
+  }
+
+  .VPDoc > .container > .aside .aside-curtain {
+    display: none;
+  }
+
+  .VPDoc > .container > .aside .aside-content {
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  .VPDoc > .container > .content {
+    order: 2;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0 0 96px;
+    min-width: 0;
+    width: calc(100% - 200px);
+  }
+}
+
 .file-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
