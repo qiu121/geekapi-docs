@@ -6,6 +6,7 @@ export default defineConfig({
   description: 'GeekApi 用户手册与接入指南',
   base: '/',
   cleanUrls: true,
+  srcExclude: ['content/**'],
   lastUpdated: true,
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
