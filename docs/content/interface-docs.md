@@ -12,15 +12,15 @@ Geek API 提供与 OpenAI API 兼容的模型调用接口。本页介绍 API Key
 
 ## 接入信息
 
-| 配置项 | 值 |
-|---|---|
-| API 根地址 | `https://geekapi.cc` |
-| OpenAI 兼容 Base URL | `https://geekapi.cc/v1` |
-| 认证方式 | `Authorization: Bearer <API_KEY>` |
-| 请求格式 | `application/json`，图像编辑除外 |
-| 字符编码 | UTF-8 |
+| 配置项               | 值                                |
+| -------------------- | --------------------------------- |
+| API 根地址           | `https://geekapi.cc`              |
+| OpenAI 兼容 Base URL | `https://geekapi.cc/v1`           |
+| 认证方式             | `Authorization: Bearer <API_KEY>` |
+| 请求格式             | `application/json`，图像编辑除外  |
+| 字符编码             | UTF-8                             |
 
-### Linux 基本连通性测试
+### 基本连通性测试
 
 下面的 `curl` 命令仅用于快速验证 API Key 和服务连通性，并通过 `jq` 格式化响应，不代表应用集成方式：
 
@@ -29,7 +29,7 @@ export GEEK_API_KEY="sk-请替换为实际值"
 
 curl "https://geekapi.cc/v1/models" \
   -H "Authorization: Bearer $GEEK_API_KEY" \
-  | jq
+  | jq .
 ```
 
 不要把真实 API Key 写入代码仓库、截图、日志、浏览器前端代码或公开文档。API Key 泄露后，应立即在 Geek API 控制台禁用旧 API Key 并创建新的 API Key。
@@ -116,19 +116,19 @@ Grok 分组的模型项还可能带有推理强度配置：
 
 字段说明：
 
-| 字段 | 类型 | 是否固定 | 说明 |
-|---|---|---|---|
-| `data` | array | 是 | 当前 API Key 可使用的模型列表 |
-| `data[].id` | string | 是 | 调用模型接口时传入的模型 ID |
-| `object` | string | 否 | 顶层列表类型，常见值为 `list` |
-| `data[].object` | string | 否 | 模型对象类型，常见值为 `model` |
-| `data[].display_name` | string | 否 | 面向用户展示的模型名称 |
-| `data[].owned_by` | string | 否 | 模型提供方标识，例如 `openai` 或 `xai` |
-| `data[].type` | string | 否 | 模型类型；部分分组当前返回 `model` |
-| `data[].created` | integer | 否 | 部分 OpenAI 文本分组和 OpenAI 生图分组返回的 Unix 秒级时间戳 |
-| `data[].supportsReasoningEffort` | boolean | 否 | 是否支持选择推理强度 |
-| `data[].reasoningEffort` | string | 否 | 默认推理强度 |
-| `data[].reasoningEfforts` | array | 否 | 可选推理强度及其展示名称 |
+| 字段                             | 类型    | 是否固定 | 说明                                                         |
+| -------------------------------- | ------- | -------- | ------------------------------------------------------------ |
+| `data`                           | array   | 是       | 当前 API Key 可使用的模型列表                                |
+| `data[].id`                      | string  | 是       | 调用模型接口时传入的模型 ID                                  |
+| `object`                         | string  | 否       | 顶层列表类型，常见值为 `list`                                |
+| `data[].object`                  | string  | 否       | 模型对象类型，常见值为 `model`                               |
+| `data[].display_name`            | string  | 否       | 面向用户展示的模型名称                                       |
+| `data[].owned_by`                | string  | 否       | 模型提供方标识，例如 `openai` 或 `xai`                       |
+| `data[].type`                    | string  | 否       | 模型类型；部分分组当前返回 `model`                           |
+| `data[].created`                 | integer | 否       | 部分 OpenAI 文本分组和 OpenAI 生图分组返回的 Unix 秒级时间戳 |
+| `data[].supportsReasoningEffort` | boolean | 否       | 是否支持选择推理强度                                         |
+| `data[].reasoningEffort`         | string  | 否       | 默认推理强度                                                 |
+| `data[].reasoningEfforts`        | array   | 否       | 可选推理强度及其展示名称                                     |
 
 客户端应以 `data[].id` 作为调用模型时的实际取值，并忽略无法识别的扩展字段。不要根据 `owned_by`、`type` 或 `created` 是否存在来判断模型是否可用。
 
@@ -226,17 +226,17 @@ Content-Type: application/json
 
 ### 常用参数
 
-| 参数 | 类型 | 必填 | 说明 |
-|---|---|---:|---|
-| `model` | string | 是 | 模型 ID，应来自当前 API Key 的 `/v1/models` |
-| `messages` | array | 是 | 对话消息数组 |
-| `messages[].role` | string | 是 | 常用值：`system`、`user`、`assistant`、`tool` |
-| `messages[].content` | string/array | 是 | 文本或多模态内容块 |
-| `stream` | boolean | 否 | 是否返回 SSE 流，默认 `false` |
-| `max_tokens` | integer | 否 | 最大输出 Token；不同模型可能映射为模型自身的输出限制 |
-| `temperature` | number | 否 | 随机性参数；部分推理模型可能忽略或限制该参数 |
-| `tools` | array | 否 | 函数工具定义 |
-| `tool_choice` | string/object | 否 | 控制是否以及如何调用工具 |
+| 参数                 | 类型          | 必填 | 说明                                                 |
+| -------------------- | ------------- | ---: | ---------------------------------------------------- |
+| `model`              | string        |   是 | 模型 ID，应来自当前 API Key 的 `/v1/models`          |
+| `messages`           | array         |   是 | 对话消息数组                                         |
+| `messages[].role`    | string        |   是 | 常用值：`system`、`user`、`assistant`、`tool`        |
+| `messages[].content` | string/array  |   是 | 文本或多模态内容块                                   |
+| `stream`             | boolean       |   否 | 是否返回 SSE 流，默认 `false`                        |
+| `max_tokens`         | integer       |   否 | 最大输出 Token；不同模型可能映射为模型自身的输出限制 |
+| `temperature`        | number        |   否 | 随机性参数；部分推理模型可能忽略或限制该参数         |
+| `tools`              | array         |   否 | 函数工具定义                                         |
+| `tool_choice`        | string/object |   否 | 控制是否以及如何调用工具                             |
 
 ### 流式请求
 
@@ -434,16 +434,16 @@ Content-Type: application/json
 
 ### 常用图像生成参数
 
-| 参数 | 类型 | 必填 | 说明 |
-|---|---|---:|---|
-| `model` | string | 是 | 当前可用的 `gpt-image-*` 模型 |
-| `prompt` | string | 是 | 图片描述 |
-| `size` | string | 否 | 请求尺寸，例如 `1024x1024`；最终尺寸以响应和图片文件为准 |
-| `quality` | string | 否 | 常见值包括 `low`、`medium`、`high` 或 `auto`；服务端可能规范化该值 |
-| `n` | integer | 否 | 生成数量，建议从 `1` 开始 |
-| `response_format` | string | 否 | 当前推荐使用 `b64_json` |
-| `output_format` | string | 否 | 常见值：`png`、`jpeg`、`webp`，以模型支持为准 |
-| `background` | string | 否 | 可选背景模式，如 `transparent`；需要模型支持 |
+| 参数              | 类型    | 必填 | 说明                                                               |
+| ----------------- | ------- | ---: | ------------------------------------------------------------------ |
+| `model`           | string  |   是 | 当前可用的 `gpt-image-*` 模型                                      |
+| `prompt`          | string  |   是 | 图片描述                                                           |
+| `size`            | string  |   否 | 请求尺寸，例如 `1024x1024`；最终尺寸以响应和图片文件为准           |
+| `quality`         | string  |   否 | 常见值包括 `low`、`medium`、`high` 或 `auto`；服务端可能规范化该值 |
+| `n`               | integer |   否 | 生成数量，建议从 `1` 开始                                          |
+| `response_format` | string  |   否 | 当前推荐使用 `b64_json`                                            |
+| `output_format`   | string  |   否 | 常见值：`png`、`jpeg`、`webp`，以模型支持为准                      |
+| `background`      | string  |   否 | 可选背景模式，如 `transparent`；需要模型支持                       |
 
 图片响应可能达到数 MB。不要把完整 Base64 内容写入应用日志、错误上报或数据库普通文本字段；应尽快解码成文件或上传到对象存储。
 
@@ -457,16 +457,16 @@ POST /v1/images/edits
 
 图像编辑使用 `multipart/form-data` 上传源图片。
 
-| 表单字段 | 类型 | 必填 | 示例或说明 |
-|---|---|---:|---|
-| `model` | string | 是 | `gpt-image-1` |
-| `prompt` | string | 是 | `保持蓝色圆形主体不变，把背景改为浅灰色，不添加文字` |
-| `image` | file | 是 | 待编辑的源图片 |
-| `mask` | file | 否 | 可选遮罩图片 |
-| `size` | string | 否 | `1024x1024` |
-| `quality` | string | 否 | `low`、`medium`、`high` 或 `auto` |
-| `response_format` | string | 否 | 推荐 `b64_json` |
-| `output_format` | string | 否 | `png`、`jpeg` 或 `webp` |
+| 表单字段          | 类型   | 必填 | 示例或说明                                           |
+| ----------------- | ------ | ---: | ---------------------------------------------------- |
+| `model`           | string |   是 | `gpt-image-1`                                        |
+| `prompt`          | string |   是 | `保持蓝色圆形主体不变，把背景改为浅灰色，不添加文字` |
+| `image`           | file   |   是 | 待编辑的源图片                                       |
+| `mask`            | file   |   否 | 可选遮罩图片                                         |
+| `size`            | string |   否 | `1024x1024`                                          |
+| `quality`         | string |   否 | `low`、`medium`、`high` 或 `auto`                    |
+| `response_format` | string |   否 | 推荐 `b64_json`                                      |
+| `output_format`   | string |   否 | `png`、`jpeg` 或 `webp`                              |
 
 源图、遮罩、输出格式和透明背景能力取决于所选模型。
 
