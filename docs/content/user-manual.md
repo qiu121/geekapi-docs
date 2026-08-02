@@ -26,29 +26,9 @@ sidebar: false
 
 CC Switch 是后续配置命令行和开发工具的前置工具。它负责保存、切换并应用 GeekApi 配置，实际对话或编程操作仍在 Codex CLI、Codex Desktop 等客户端中完成。
 
-当前提供官方稳定版 [CC Switch v3.19.1](https://github.com/farion1231/cc-switch/releases/tag/v3.19.1)。macOS 安装包为 Universal 版本，同时支持 Apple Silicon 和 Intel；其他系统或架构可前往官方 Release 页面下载。
+<CCSwitchDownloads />
 
-- Windows
-
-<FileCard
-  name="CC-Switch-v3.19.1-Windows.msi"
-  file="/downloads/CC-Switch-v3.19.1-Windows.msi"
-  type="Windows x64 安装程序"
-  size="12.43 MiB"
-  sha256="cb13c9f716d4cd891690a1c1e6a07090eedf3a245a6c3750002cf84c3f3b36f1"
-/>
-
----
-
-- macOS
-
-<FileCard
-  name="CC-Switch-v3.19.1-macOS.dmg"
-  file="/downloads/CC-Switch-v3.19.1-macOS.dmg"
-  type="macOS Universal 磁盘映像"
-  size="25.77 MiB"
-  sha256="77beef91bf12778845bc6fb66a60a8d93a85825cb9873a8bc925410602bde973"
-/>
+如果下载卡片未能显示，请前往 [CC Switch 官方 Release](https://github.com/farion1231/cc-switch/releases/latest) 获取最新稳定版。
 
 双击dmg文件，拖拽安装即可
 
