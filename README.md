@@ -25,3 +25,29 @@ pnpm docs:build
 `main` 分支更新后，GitHub Actions 会构建静态文件并发布到 `gh-pages` 分支。生产服务器定时只读拉取该分支。
 
 安装程序等大附件不存入 Git 仓库，由生产服务器的 `/opt/geekapi-docs/downloads` 目录独立托管。
+
+## CC Switch 自动同步
+
+用户手册通过 `CCSwitchDownloads` 组件读取 `/downloads/cc-switch/latest.json`，展示最新稳定版的 Windows x64 MSI 与 macOS Universal DMG。读取失败时，组件会回退到已经验证的 v3.19.1 下载信息。
+
+生产服务器使用 `systemd timer` 每六小时检查一次 CC Switch 官方 GitHub Release。同步脚本只接受稳定语义化版本，精确匹配两个安装包，校验官方文件大小和 SHA-256 后才会通过版本化目录原子发布，并在最后替换 `latest.json`。同一标签的摘要发生变化时任务会停止，等待人工检查。
+
+```bash
+sudo install -d -o root -g root -m 0755 \
+  /opt/geekapi-docs/downloads
+sudo install -d -o docsdeploy -g docsdeploy -m 0755 \
+  /opt/geekapi-docs/downloads/cc-switch
+sudo install -o root -g root -m 0755 \
+  scripts/sync-cc-switch.sh /usr/local/sbin/geekapi-cc-switch-sync
+sudo install -o root -g root -m 0644 \
+  ops/systemd/geekapi-cc-switch-sync.service /etc/systemd/system/
+sudo install -o root -g root -m 0644 \
+  ops/systemd/geekapi-cc-switch-sync.timer /etc/systemd/system/
+
+sudo systemctl daemon-reload
+sudo systemctl start geekapi-cc-switch-sync.service
+sudo systemctl enable --now geekapi-cc-switch-sync.timer
+sudo journalctl -u geekapi-cc-switch-sync.service --no-pager
+```
+
+安装包位于 `/opt/geekapi-docs/downloads/cc-switch/vX.Y.Z/`，清单位于 `/opt/geekapi-docs/downloads/cc-switch/latest.json`。切换到新版本后，上一版本至少保留 24 小时，以避免缓存中的旧清单指向已经删除的文件。

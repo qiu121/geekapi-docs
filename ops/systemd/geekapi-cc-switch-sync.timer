@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for a stable CC Switch release every six hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+RandomizedDelaySec=20min
+Persistent=true
+Unit=geekapi-cc-switch-sync.service
+
+[Install]
+WantedBy=timers.target
