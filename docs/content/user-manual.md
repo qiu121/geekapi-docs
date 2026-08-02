@@ -16,14 +16,16 @@
 
 ## 下载CC Switch
 
+当前提供官方稳定版 [CC Switch v3.19.1](https://github.com/farion1231/cc-switch/releases/tag/v3.19.1)。macOS 安装包为 Universal 版本，同时支持 Apple Silicon 和 Intel；其他系统或架构可前往官方 Release 页面下载。
+
 - Windows
 
 <FileCard
-  name="CC-Switch-v3.16.3-Windows.msi"
-  file="/downloads/CC-Switch-v3.16.3-Windows.msi"
-  type="Windows 安装程序"
-  size="15 MB"
-  sha256="ca5c8120b6d01aeb4d983edf75ad15b94ae7f2aacf061b59921c5f9f090c2776"
+  name="CC-Switch-v3.19.1-Windows.msi"
+  file="/downloads/CC-Switch-v3.19.1-Windows.msi"
+  type="Windows x64 安装程序"
+  size="12.43 MiB"
+  sha256="cb13c9f716d4cd891690a1c1e6a07090eedf3a245a6c3750002cf84c3f3b36f1"
 />
 
 ---
@@ -31,11 +33,11 @@
 - macOS
 
 <FileCard
-  name="CC-Switch-v3.18.0-macOS.dmg"
-  file="/downloads/CC-Switch-v3.18.0-macOS.dmg"
-  type="macOS 磁盘映像"
-  size="25 MB"
-  sha256="26f0b81c4d0d4bc39ace97359e753f323a66f3e5c2a6bf2f341d5a053fb93881"
+  name="CC-Switch-v3.19.1-macOS.dmg"
+  file="/downloads/CC-Switch-v3.19.1-macOS.dmg"
+  type="macOS Universal 磁盘映像"
+  size="25.77 MiB"
+  sha256="77beef91bf12778845bc6fb66a60a8d93a85825cb9873a8bc925410602bde973"
 />
 
 双击dmg文件，拖拽安装即可
