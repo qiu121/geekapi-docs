@@ -8,19 +8,23 @@ sidebar: false
 
 欢迎使用 GeekApi。本手册介绍账号注册、充值、API Key 创建以及常用客户端的配置方式。
 
-**一句话说明：** 先在本站注册账号并充值（新用户目前有免费额度），再创建自己的 API Key，最后把本站地址、API Key 和模型名称填入 Cherry Studio 或 CC Switch，就可以使用模型。
+**一句话说明：** 先在本站注册账号并充值（新用户目前有免费额度），再创建自己的 API Key。支持服务商配置的客户端可以直接填写本站信息；Codex CLI 等命令行和开发工具可以通过 CC Switch 统一管理配置。
 
-## 使用前先认识的概念
+## 一、准备工作
+
+### 使用前先认识的概念
 
 |名称|作用|
 |---|---|
-|Cherry Studio|聊天软件。适合直接在桌面窗口里和模型对话。|
-|CC Switch|配置切换工具。适合在不同模型、不同账号或不同客户端配置之间快速切换。|
+|Cherry Studio|聊天客户端。适合直接在桌面窗口里和模型对话。|
+|CC Switch|配置管理工具，不是聊天客户端。用于统一管理 API 服务商，并把配置应用到 Codex CLI、Codex Desktop 等工具。|
 |API Key|客户端访问本站的密码。泄露后别人可能消耗你的余额。|
 
 你不需要把上游服务商的 Key 填到 Cherry Studio 或 CC Switch。客户端只使用你在本站生成的 API Key。
 
-## 下载CC Switch
+### 安装并配置 CC Switch
+
+CC Switch 是后续配置命令行和开发工具的前置工具。它负责保存、切换并应用 GeekApi 配置，实际对话或编程操作仍在 Codex CLI、Codex Desktop 等客户端中完成。
 
 当前提供官方稳定版 [CC Switch v3.19.1](https://github.com/farion1231/cc-switch/releases/tag/v3.19.1)。macOS 安装包为 Universal 版本，同时支持 Apple Silicon 和 Intel；其他系统或架构可前往官方 Release 页面下载。
 
@@ -50,25 +54,29 @@ sidebar: false
 
 ![image.png](../assets/image-9.png)
 
-```Bash
-# macOS用户推荐使用brew安装
+```bash
+# macOS 用户推荐使用 Homebrew 安装
 brew install --cask cc-switch
 
 # 更新
 brew upgrade --cask cc-switch
 ```
 
-## 下载Cherry Studio
+#### 导入 GeekApi 配置
 
-<FileCard
-  name="Cherry-Studio-1.9.12-x64-setup.exe"
-  file="/downloads/Cherry-Studio-1.9.12-x64-setup.exe"
-  type="Windows 安装程序"
-  size="133 MB"
-  sha256="0675d440ac7d28e9b1d1ddf6ded95ff9faddf8d15bfdbaadfb0818c92b4afe44"
-/>
+安装完成后，打开 CC Switch，新建或导入 GeekApi 配置，并选择需要使用该配置的客户端或命令行工具。
 
-## 注册账号
+![image.png](../assets/image-1.png)
+
+![image.png](../assets/image-14.png)
+
+![image.png](../assets/image-2.png)
+
+能够正常显示账户余额，说明 GeekApi 配置已经生效。
+
+## 二、账户与余额
+
+### 注册账号
 
 （支持邮箱或Github账号登录）
 
@@ -90,13 +98,13 @@ brew upgrade --cask cc-switch
 
 如果提示邮箱已存在，不要重复注册，直接点击“登录”或“忘记密码”。如果收不到验证码，请检查垃圾邮件，并确认邮箱地址没有输入错误。
 
-## 登录后先做什么
+### 登录后先做什么
 
 登录后，先进入“个人中心”“控制台”或类似页面。通常可以看到余额、使用量、API Key、模型列表和充值入口。
 
 **安全提醒：** 不要把登录密码和 API Key 发给任何人。客服或管理员一般不需要你提供完整 Key。截图、发日志或寻求帮助时，请只保留前几位，其余内容打码。
 
-## 充值余额
+### 充值余额
 
 ![image.png](../assets/image-4.png)
 
@@ -120,7 +128,7 @@ brew upgrade --cask cc-switch
 
 支付成功但余额没有变化时，先等待几分钟并刷新页面；仍未到账，请保留订单号和支付时间，联系客服，不要重复支付。
 
-## 创建 API Key
+### 创建 API Key
 
 ![image.png](../assets/image-24.png)
 
@@ -140,7 +148,7 @@ brew upgrade --cask cc-switch
 
 页面提供“模型权限”“分组”“额度限制”，请确保该 Key 有权访问你准备使用的模型。
 
-## 查看可用模型
+### 查看可用模型
 
 在本站的“模型列表”“模型广场”或 API 文档页面查看准确的模型 ID。模型 ID 必须完全一致，不能只填写模型的中文名称或宣传名称。
 
@@ -150,16 +158,22 @@ brew upgrade --cask cc-switch
 |API Key|`sk-xxxxxxxx`|这是本站生成的 Key，不是上游 Key。|
 |模型 ID|`站点展示的模型ID`|复制站点列出的完整 ID。|
 
-```Bash
-export GEEKAPI_KEY="替换为新APIKey"
+```bash
+export GEEK_API_KEY="sk-请替换为实际值"
 
 # 请求并格式化输出
 curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
--H "Authorization: Bearer ${GEEKAPI_KEY}" \
-| jq .
+  -H "Authorization: Bearer ${GEEK_API_KEY}" \
+  | jq .
 ```
 
-## 在 Cherry Studio 中使用
+## 三、客户端与开发工具使用指南
+
+CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch 管理 GeekApi 配置；支持在应用内添加服务商的图形客户端，可以按照对应章节直接配置。
+
+### 在 Cherry Studio 中使用
+
+#### 配置 GeekApi
 
 ![image.png](../assets/image-25.png)
 
@@ -181,19 +195,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 6. 保存配置，选择这个模型，新建会话并发送“你好，请回复连接成功”。
 
-## 在 CC Switch 中使用
-
-下载CC Switch后，导入到CSS
-
-![image.png](../assets/image-1.png)
-
-![image.png](../assets/image-14.png)
-
-![image.png](../assets/image-2.png)
-
-出现你的金额就成功啦！！！
-
-## 在Cursor中的使用
+### 在 Cursor 中使用
 
 下载插件Roo Code
 
@@ -217,7 +219,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 成功，可以正常使用了
 
-## 在VSCode中的使用
+### 在 VS Code 中使用
 
 安装插件Cline
 
@@ -231,13 +233,86 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 ![image.png](../assets/image-18.png)
 
-## 在Codex中的使用
+### 在 Codex CLI 中使用
 
-在Microsoft Store中下载ChatGPT
+Codex CLI 是 OpenAI 官方推出的终端编程工具，支持 macOS、Linux 和 Windows。请通过以下官方入口了解和下载：
 
-![image.png](../assets/image-3.png)
+- [Codex CLI 官方文档](https://developers.openai.com/codex/cli)
+- [Codex CLI GitHub Releases](https://github.com/openai/codex/releases/latest)
 
-## 邀请好友返利
+#### 安装 Codex CLI
+
+macOS 或 Linux：
+
+```bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+macOS 也可以使用 Homebrew：
+
+```bash
+brew install --cask codex
+```
+
+Windows PowerShell：
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+```
+
+安装完成后检查版本：
+
+```bash
+codex --version
+```
+
+#### 使用 CC Switch 配置
+
+无需手动编辑 Codex 配置文件或在终端设置 API Key。打开 CC Switch，选择 GeekApi 配置和 Codex，然后点击“应用”即可。具体操作可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+
+应用配置后，如果 Codex CLI 已经打开，请先退出并重新启动。进入需要处理的项目目录后运行：
+
+```bash
+cd /path/to/your/project
+codex
+```
+
+### 在 Codex Desktop 中使用
+
+Codex Desktop 是 Codex 的桌面应用形态。可以从以下官方入口下载，也可以通过已经安装的 Codex CLI 启动安装程序：
+
+- [Codex App 官方文档](https://developers.openai.com/codex/app)
+- [Codex App 官方下载页](https://chatgpt.com/codex?app-landing-page=true)
+
+```bash
+codex app
+```
+
+<!-- 截图待补充：Codex Desktop 官方下载或首次启动页面 -->
+
+#### 使用 CC Switch 配置
+
+Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekApi，无需手动修改配置文件：
+
+1. 如果 Codex Desktop 正在运行，请先完全退出应用。
+
+2. 打开 CC Switch，选择已经创建或导入的 GeekApi 配置。
+
+3. 选择 Codex，然后点击“应用”。
+
+4. 重新打开 Codex Desktop，添加或打开需要处理的本地项目。
+
+5. 新建任务并发送一条简单指令，确认模型能够正常响应。
+
+<!-- 截图待补充：CC Switch 中选择 GeekApi 并应用到 Codex -->
+
+<!-- 截图待补充：Codex Desktop 添加项目和新建任务页面 -->
+
+如果切换配置后没有生效，请完全退出 Codex Desktop，在 CC Switch 中重新点击“应用”，然后再次启动应用。具体配置过程可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+
+## 四、其他功能
+
+### 邀请好友返利
 
 ![image.png](../assets/image-8.png)
 
@@ -245,7 +320,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 复制邀请链接分享给好友，当好友充值时，可以自行将返利额度转入账户余额
 
-## 常见问题
+## 五、常见问题
 
 |问题|处理方法|
 |---|---|
@@ -261,7 +336,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 |网站短时间内自动退出|开发人员专门配置的安全设置，防止异地登录。你可能ip有变化或者使用VPN|
 |CC Switch 切换后不生效|确认点击了“应用”，关闭并重新打开客户端，检查客户端是否读取了正确配置。|
 
-## 使用安全建议
+## 六、安全建议
 
 - 为不同设备创建不同 API Key，并写清备注。
 
@@ -273,7 +348,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 - 不要把账号借给他人，也不要使用来源不明的共享 Key。
 
-## 遇到问题时如何反馈
+## 七、问题反馈
 
 联系客服时，请提供：账号邮箱或用户名、发生时间、客户端名称、模型 ID、错误码和订单号（如果是充值问题）。请不要提供密码、完整 API Key 或完整隐私聊天内容。
 
@@ -285,7 +360,7 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 说明：页面名称、支付方式、模型价格和 API 地址请以你的本站实际页面及公告为准。
 
-## 联系方式
+## 八、联系方式
 
 wx:18220652497
 <img 
