@@ -6,7 +6,10 @@ export default defineConfig({
   description: '产品使用、开发接入与相关资料',
   base: '/',
   cleanUrls: true,
-  srcExclude: ['content/**'],
+  rewrites: {
+    'content/user-manual.md': 'index.md',
+    'content/interface-docs.md': 'reference/index.md',
+  },
   lastUpdated: true,
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],

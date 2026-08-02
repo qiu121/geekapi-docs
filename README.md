@@ -4,11 +4,9 @@ GeekApi 文档站的 VitePress 源码仓库，包含用户手册与接口文档�
 
 ## 文档结构
 
-- `docs/index.md`：用户手册页面，对应站点根路径 `/`
-- `docs/reference/index.md`：接口文档页面，对应 `/reference/`
-- `docs/content/user-manual.md`：用户手册正文，可继续拆分为多个 Markdown 文件
-- `docs/content/interface-docs.md`：接口文档正文，可继续拆分为多个 Markdown 文件
-- `docs/assets/`：用户手册使用的图片资源
+- `docs/content/user-manual.md`：用户手册源码，通过 VitePress rewrite 发布到 `/`
+- `docs/content/interface-docs.md`：接口文档源码，通过 VitePress rewrite 发布到 `/reference/`
+- `docs/assets/`：文档图片资源；正文使用 `../assets/...` 相对路径，兼容 GitHub 预览与 VitePress
 - `docs/.vitepress/`：导航、主题和构建配置
 
 ## 本地预览

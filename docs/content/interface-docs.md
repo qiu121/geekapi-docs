@@ -1,3 +1,9 @@
+---
+title: 接口文档
+description: API Key 认证、模型查询、文本与图像接口
+sidebar: false
+---
+
 # 接口文档
 
 Geek API 提供与 OpenAI API 兼容的模型调用接口。本页介绍 API Key 认证、模型查询、文本生成、流式响应、图像生成、图像编辑及常见错误处理。

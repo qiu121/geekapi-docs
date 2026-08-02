@@ -1,3 +1,9 @@
+---
+title: 用户手册
+description: 账号注册、充值、API Key 创建与常用客户端配置
+sidebar: false
+---
+
 # 用户手册
 
 欢迎使用 GeekApi。本手册介绍账号注册、充值、API Key 创建以及常用客户端的配置方式。
@@ -42,7 +48,7 @@
 
 双击dmg文件，拖拽安装即可
 
-![image.png](./assets/image-9.png)
+![image.png](../assets/image-9.png)
 
 ```Bash
 # macOS用户推荐使用brew安装
@@ -66,11 +72,11 @@ brew upgrade --cask cc-switch
 
 （支持邮箱或Github账号登录）
 
-![image.png](./assets/image-12.png)
+![image.png](../assets/image-12.png)
 
-![image.png](./assets/image-23.png)
+![image.png](../assets/image-23.png)
 
-![image.png](./assets/image-6.png)
+![image.png](../assets/image-6.png)
 
 1. 打开本站首页：[https://geekapi.cc/](https://geekapi.cc/)。
 
@@ -92,9 +98,9 @@ brew upgrade --cask cc-switch
 
 ## 充值余额
 
-![image.png](./assets/image-4.png)
+![image.png](../assets/image-4.png)
 
-![image.png](./assets/image-13.png)
+![image.png](../assets/image-13.png)
 
 1. 进入“充值/订阅”页面。
 
@@ -116,9 +122,9 @@ brew upgrade --cask cc-switch
 
 ## 创建 API Key
 
-![image.png](./assets/image-24.png)
+![image.png](../assets/image-24.png)
 
-![image.png](./assets/image-20.png)
+![image.png](../assets/image-20.png)
 
 1. 进入“API 密钥”页面。
 
@@ -155,13 +161,13 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 ## 在 Cherry Studio 中使用
 
-![image.png](./assets/image-25.png)
+![image.png](../assets/image-25.png)
 
-![image.png](./assets/image-5.png)
+![image.png](../assets/image-5.png)
 
 支持生图模型
 
-![2fddfba8195e17f9e452c0abcb6c0bb4.png](./assets/2fddfba8195e17f9e452c0abcb6c0bb4.png)
+![2fddfba8195e17f9e452c0abcb6c0bb4.png](../assets/2fddfba8195e17f9e452c0abcb6c0bb4.png)
 
 1. 打开 Cherry Studio，进入“设置”或“模型服务商”。
 
@@ -179,11 +185,11 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 下载CC Switch后，导入到CSS
 
-![image.png](./assets/image-1.png)
+![image.png](../assets/image-1.png)
 
-![image.png](./assets/image-14.png)
+![image.png](../assets/image-14.png)
 
-![image.png](./assets/image-2.png)
+![image.png](../assets/image-2.png)
 
 出现你的金额就成功啦！！！
 
@@ -191,23 +197,23 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 下载插件Roo Code
 
-![image.png](./assets/image-19.png)
+![image.png](../assets/image-19.png)
 
-![image.png](./assets/image-15.png)
+![image.png](../assets/image-15.png)
 
-![image.png](./assets/image-10.png)
+![image.png](../assets/image-10.png)
 
-![image.png](./assets/image-11.png)
+![image.png](../assets/image-11.png)
 
-![image.png](./assets/image-22.png)
+![image.png](../assets/image-22.png)
 
-![image.png](./assets/image-7.png)
+![image.png](../assets/image-7.png)
 
 如果没有配置BaseURL的地方需要Open in Editor
 
-![image.png](./assets/image-17.png)
+![image.png](../assets/image-17.png)
 
-![image.png](./assets/image-21.png)
+![image.png](../assets/image-21.png)
 
 成功，可以正常使用了
 
@@ -215,25 +221,25 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 安装插件Cline
 
-![image.png](./assets/image.png)
+![image.png](../assets/image.png)
 
-![image.png](./assets/image-16.png)
+![image.png](../assets/image-16.png)
 
 配置文件参考
 
-![e456c7ad64e205935a57704df1f65dd2.png](./assets/e456c7ad64e205935a57704df1f65dd2.png)
+![e456c7ad64e205935a57704df1f65dd2.png](../assets/e456c7ad64e205935a57704df1f65dd2.png)
 
-![image.png](./assets/image-18.png)
+![image.png](../assets/image-18.png)
 
 ## 在Codex中的使用
 
 在Microsoft Store中下载ChatGPT
 
-![image.png](./assets/image-3.png)
+![image.png](../assets/image-3.png)
 
 ## 邀请好友返利
 
-![image.png](./assets/image-8.png)
+![image.png](../assets/image-8.png)
 
 目前返利20%
 
@@ -283,4 +289,4 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 wx:18220652497
 
-![Luban\_17851594349330ad73a9e\-cd6e\-4098\-a5e2\-c6ab1b6dd3fb.png](./assets/Luban_17851594349330ad73a9e-cd6e-4098-a5e2-c6ab1b6dd3fb.png)
+![Luban\_17851594349330ad73a9e\-cd6e\-4098\-a5e2\-c6ab1b6dd3fb.png](../assets/Luban_17851594349330ad73a9e-cd6e-4098-a5e2-c6ab1b6dd3fb.png)
