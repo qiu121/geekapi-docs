@@ -56,7 +56,7 @@ export default defineConfig({
       },
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/qiu121/geekapi-docs' },
+      { icon: 'github', link: 'https://github.com/vuejs/vitepress' },
     ],
   },
 })
