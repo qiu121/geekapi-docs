@@ -288,5 +288,8 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 ## 联系方式
 
 wx:18220652497
-
-![Luban\_17851594349330ad73a9e\-cd6e\-4098\-a5e2\-c6ab1b6dd3fb.png](../assets/Luban_17851594349330ad73a9e-cd6e-4098-a5e2-c6ab1b6dd3fb.png)
+<img 
+  src="../assets/2cbefcc382ba50ddcc8e4a5bb6f5a2dc.jpg" 
+  alt="微信群二维码" 
+  width="300" height="200"
+/>
