@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { withBase } from 'vitepress'
+import { useRoute, withBase } from 'vitepress'
 import FileCard from './FileCard.vue'
 
 interface DownloadFile {
@@ -58,6 +58,8 @@ const fallbackManifest: ReleaseManifest = {
 const manifest = ref<ReleaseManifest>(fallbackManifest)
 const loadFailed = ref(false)
 const manifestUrl = withBase('/downloads/cc-switch/latest.json')
+const route = useRoute()
+const mountedPagePath = route.data.relativePath
 let requestController: AbortController | undefined
 
 const windowsFile = computed(() => manifest.value.files['windows-x64'])
@@ -161,6 +163,26 @@ function formatSize(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(2)} MiB`
 }
 
+function updatePageLastUpdated(syncedAt: string): void {
+  const syncedAtTimestamp = Date.parse(syncedAt)
+  const documentTimestamp = route.data.lastUpdated ?? 0
+
+  if (
+    route.data.relativePath !== mountedPagePath ||
+    !Number.isFinite(syncedAtTimestamp) ||
+    syncedAtTimestamp <= documentTimestamp
+  ) {
+    return
+  }
+
+  // VitePress marks production page data as non-reactive. Replacing the
+  // object makes its built-in last-updated footer react to the manifest time.
+  route.data = {
+    ...route.data,
+    lastUpdated: syncedAtTimestamp,
+  }
+}
+
 onMounted(async () => {
   requestController = new AbortController()
   const timeoutId = window.setTimeout(() => requestController?.abort(), 8_000)
@@ -177,6 +199,7 @@ onMounted(async () => {
     if (!nextManifest) throw new Error('Invalid CC Switch release manifest')
 
     manifest.value = nextManifest
+    updatePageLastUpdated(nextManifest.synced_at)
   } catch {
     loadFailed.value = true
   } finally {
