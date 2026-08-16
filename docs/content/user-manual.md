@@ -342,7 +342,7 @@ Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAp
 
 wx:18220652497
 <img
-  src="../assets/2e1e4a130310921a946f882094c4dcb2.jpg"
+  src="../assets/d8117fc41786f097ff7723b532d69031.jpg"
   alt="微信群二维码"
   width="300" height="200"
 />
