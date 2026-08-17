@@ -145,11 +145,11 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
   | jq .
 ```
 
-## 三、客户端与开发工具使用指南
+## 三、客户端/CLI使用指南
 
 CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch 管理 GeekApi 配置；支持在应用内添加服务商的图形客户端，可以按照对应章节直接配置。
 
-### 在 Cherry Studio 中使用
+### Cherry Studio
 
 #### 配置 GeekApi
 
@@ -173,7 +173,7 @@ CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch �
 
 6. 保存配置，选择这个模型，新建会话并发送“你好，请回复连接成功”。
 
-### 在 Cursor 中使用
+### Cursor
 
 下载插件Roo Code
 
@@ -197,7 +197,7 @@ CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch �
 
 成功，可以正常使用了
 
-### 在 VS Code 中使用
+### VS Code
 
 安装插件Cline
 
@@ -211,7 +211,7 @@ CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch �
 
 ![image.png](../assets/image-18.png)
 
-### 在 Codex CLI 中使用
+### Codex CLI
 
 Codex CLI 是 OpenAI 官方推出的终端编程工具，支持 macOS、Linux 和 Windows。请通过以下官方入口了解和下载：
 
@@ -255,7 +255,7 @@ cd /path/to/your/project
 codex
 ```
 
-### 在 Codex Desktop 中使用
+### Codex Desktop 
 
 Codex Desktop 是 Codex 的桌面应用形态。可以从以下官方入口下载，也可以通过已经安装的 Codex CLI 启动安装程序：
 
@@ -287,7 +287,26 @@ Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAp
 <!-- 截图待补充：Codex Desktop 添加项目和新建任务页面 -->
 
 如果切换配置后没有生效，请完全退出 Codex Desktop，在 CC Switch 中重新点击“应用”，然后再次启动应用。具体配置过程可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+### Grok Build
 
+参考项目https://github\.com/xai\-org/grok\-build
+
+安装
+
+```Shell
+curl -fsSL https://x.ai/cli/install.sh | bash   # macOS / Linux / Git Bash
+irm https://x.ai/cli/install.ps1 | iex          # Windows PowerShell
+grok --version
+```
+
+![Image](../assets/c5fd8e7e-c07b-4ba1-818a-14915950daef.png)
+
+
+![Image](../assets/ace7cf99-20b8-4561-8454-5c261f90fbd6.png)
+
+![Image](../assets/2db2fb48-68f6-4e08-be7e-e0f72a4fb6b6.png)
+
+# 其他功能
 ## 四、其他功能
 
 ### 邀请好友返利
