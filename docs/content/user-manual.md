@@ -289,7 +289,8 @@ Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAp
 如果切换配置后没有生效，请完全退出 Codex Desktop，在 CC Switch 中重新点击“应用”，然后再次启动应用。具体配置过程可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
 ### Grok Build
 
-参考项目https://github\.com/xai\-org/grok\-build
+参考项目参考项目https://github.com/xai-org/grok-build
+
 
 安装
 
