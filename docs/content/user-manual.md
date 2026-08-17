@@ -306,7 +306,6 @@ grok --version
 
 ![Image](../assets/2db2fb48-68f6-4e08-be7e-e0f72a4fb6b6.png)
 
-# 其他功能
 ## 四、其他功能
 
 ### 邀请好友返利
