@@ -255,7 +255,7 @@ cd /path/to/your/project
 codex
 ```
 
-### Codex Desktop 
+### Codex Desktop
 
 Codex Desktop 是 Codex 的桌面应用形态。可以从以下官方入口下载，也可以通过已经安装的 Codex CLI 启动安装程序：
 
@@ -287,10 +287,10 @@ Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAp
 <!-- 截图待补充：Codex Desktop 添加项目和新建任务页面 -->
 
 如果切换配置后没有生效，请完全退出 Codex Desktop，在 CC Switch 中重新点击“应用”，然后再次启动应用。具体配置过程可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+
 ### Grok Build
 
 参考项目参考项目https://github.com/xai-org/grok-build
-
 
 安装
 
@@ -301,7 +301,6 @@ grok --version
 ```
 
 ![Image](../assets/c5fd8e7e-c07b-4ba1-818a-14915950daef.png)
-
 
 ![Image](../assets/ace7cf99-20b8-4561-8454-5c261f90fbd6.png)
 
@@ -359,9 +358,21 @@ grok --version
 
 ## 八、联系方式
 
-wx:18220652497
-<img
-  src="../assets/d8117fc41786f097ff7723b532d69031.jpg"
-  alt="微信群二维码"
-  width="300" height="200"
-/>
+客服微信: 18220652497
+
+<div class="contact-qrcodes">
+  <div class="contact-qrcode">
+    <strong>微信群</strong>
+    <img
+      src="../assets/d8117fc41786f097ff7723b532d69031.jpg"
+      alt="微信群二维码"
+    />
+  </div>
+  <div class="contact-qrcode">
+    <strong>QQ群：932447741</strong>
+    <img
+      src="../assets/edffbeebd3f187a597bd541de98f994a.png"
+      alt="QQ群二维码"
+    />
+  </div>
+</div>
