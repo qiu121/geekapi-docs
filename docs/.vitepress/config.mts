@@ -49,7 +49,7 @@ export default defineConfig({
       next: '下一篇',
     },
     footer: {
-      copyright: '© 2026 GeekApi. All rights reserved.',
+      copyright: '© 2026 GeekAPI. All rights reserved.',
     },
     lastUpdated: {
       text: '最后更新于',

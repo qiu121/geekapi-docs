@@ -1,6 +1,6 @@
-# GeekApi 文档
+# GeekAPI 文档
 
-GeekApi 文档站的 VitePress 源码仓库，包含用户手册与接口文档。
+GeekAPI 文档站的 VitePress 源码仓库，包含用户手册与接口文档。
 
 ## 文档结构
 
