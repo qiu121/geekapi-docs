@@ -28,7 +28,7 @@ pnpm docs:build
 
 ## CC Switch 自动同步
 
-用户手册通过 `CCSwitchDownloads` 组件读取 `/downloads/cc-switch/latest.json`，展示最新稳定版的 Windows x64 MSI 与 macOS Universal DMG。读取失败时，组件会回退到已经验证的 v3.19.1 下载信息。
+用户手册通过 `CCSwitchDownloads` 组件读取 `/downloads/cc-switch/latest.json`，展示最新稳定版的 Windows x64 MSI 与 macOS Universal DMG。读取失败时，组件不会继续展示过期的本地安装包，而是提供官方 Release 页面入口。
 
 生产服务器使用 `systemd timer` 每六小时检查一次 CC Switch 官方 GitHub Release。同步脚本只接受稳定语义化版本，精确匹配两个安装包，校验官方文件大小和 SHA-256 后才会通过版本化目录原子发布，并在最后替换 `latest.json`。同一标签的摘要发生变化时任务会停止，等待人工检查。
 
