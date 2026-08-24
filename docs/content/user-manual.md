@@ -6,7 +6,7 @@ sidebar: false
 
 # 用户手册
 
-欢迎使用 GeekApi。本手册介绍账号注册、充值、API Key 创建以及常用客户端的配置方式。
+欢迎使用 GeekAPI。本手册介绍账号注册、充值、API Key 创建以及常用客户端的配置方式。
 
 **一句话说明：** 先在本站注册账号并充值（新用户目前有免费额度），再创建自己的 API Key。支持服务商配置的客户端可以直接填写本站信息；Codex CLI 等命令行和开发工具可以通过 CC Switch 统一管理配置。
 
@@ -24,7 +24,7 @@ sidebar: false
 
 ### 安装并配置 CC Switch
 
-CC Switch 是后续配置命令行和开发工具的前置工具。它负责保存、切换并应用 GeekApi 配置，实际对话或编程操作仍在 Codex CLI、Codex Desktop 等客户端中完成。
+CC Switch 是后续配置命令行和开发工具的前置工具。它负责保存、切换并应用 GeekAPI 配置，实际对话或编程操作仍在 Codex CLI、Codex Desktop 等客户端中完成。
 
 <CCSwitchDownloads />
 
@@ -42,9 +42,9 @@ brew install --cask cc-switch
 brew upgrade --cask cc-switch
 ```
 
-#### 导入 GeekApi 配置
+#### 导入 GeekAPI 配置
 
-安装完成后，打开 CC Switch，新建或导入 GeekApi 配置，并选择需要使用该配置的客户端或命令行工具。
+安装完成后，打开 CC Switch，新建或导入 GeekAPI 配置，并选择需要使用该配置的客户端或命令行工具。
 
 ![image.png](../assets/image-1.png)
 
@@ -52,7 +52,7 @@ brew upgrade --cask cc-switch
 
 ![image.png](../assets/image-2.png)
 
-能够正常显示账户余额，说明 GeekApi 配置已经生效。
+能够正常显示账户余额，说明 GeekAPI 配置已经生效。
 
 ## 二、账户与余额
 
@@ -147,11 +147,11 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 ## 三、客户端/CLI使用指南
 
-CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch 管理 GeekApi 配置；支持在应用内添加服务商的图形客户端，可以按照对应章节直接配置。
+CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch 管理 GeekAPI 配置；支持在应用内添加服务商的图形客户端，可以按照对应章节直接配置。
 
 ### Cherry Studio
 
-#### 配置 GeekApi
+#### 配置 GeekAPI
 
 ![image.png](../assets/image-25.png)
 
@@ -246,7 +246,7 @@ codex --version
 
 #### 使用 CC Switch 配置
 
-无需手动编辑 Codex 配置文件或在终端设置 API Key。打开 CC Switch，选择 GeekApi 配置和 Codex，然后点击“应用”即可。具体操作可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+无需手动编辑 Codex 配置文件或在终端设置 API Key。打开 CC Switch，选择 GeekAPI 配置和 Codex，然后点击“应用”即可。具体操作可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
 
 应用配置后，如果 Codex CLI 已经打开，请先退出并重新启动。进入需要处理的项目目录后运行：
 
@@ -255,7 +255,7 @@ cd /path/to/your/project
 codex
 ```
 
-### Codex Desktop 
+### Codex Desktop
 
 Codex Desktop 是 Codex 的桌面应用形态。可以从以下官方入口下载，也可以通过已经安装的 Codex CLI 启动安装程序：
 
@@ -270,11 +270,11 @@ codex app
 
 #### 使用 CC Switch 配置
 
-Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekApi，无需手动修改配置文件：
+Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAPI，无需手动修改配置文件：
 
 1. 如果 Codex Desktop 正在运行，请先完全退出应用。
 
-2. 打开 CC Switch，选择已经创建或导入的 GeekApi 配置。
+2. 打开 CC Switch，选择已经创建或导入的 GeekAPI 配置。
 
 3. 选择 Codex，然后点击“应用”。
 
@@ -282,15 +282,15 @@ Codex Desktop 与 Codex CLI 均通过 CC Switch 中的 Codex 配置接入 GeekAp
 
 5. 新建任务并发送一条简单指令，确认模型能够正常响应。
 
-<!-- 截图待补充：CC Switch 中选择 GeekApi 并应用到 Codex -->
+<!-- 截图待补充：CC Switch 中选择 GeekAPI 并应用到 Codex -->
 
 <!-- 截图待补充：Codex Desktop 添加项目和新建任务页面 -->
 
 如果切换配置后没有生效，请完全退出 Codex Desktop，在 CC Switch 中重新点击“应用”，然后再次启动应用。具体配置过程可参考[安装并配置 CC Switch](#安装并配置-cc-switch)。
+
 ### Grok Build
 
 参考项目参考项目https://github.com/xai-org/grok-build
-
 
 安装
 
@@ -301,7 +301,6 @@ grok --version
 ```
 
 ![Image](../assets/c5fd8e7e-c07b-4ba1-818a-14915950daef.png)
-
 
 ![Image](../assets/ace7cf99-20b8-4561-8454-5c261f90fbd6.png)
 
@@ -359,9 +358,21 @@ grok --version
 
 ## 八、联系方式
 
-wx:18220652497
-<img
-  src="../assets/d8117fc41786f097ff7723b532d69031.jpg"
-  alt="微信群二维码"
-  width="300" height="200"
-/>
+客服微信: 18220652497
+
+<div class="contact-qrcodes">
+  <div class="contact-qrcode">
+    <strong>微信群</strong>
+    <img
+      src="../assets/d8117fc41786f097ff7723b532d69031.jpg"
+      alt="微信群二维码"
+    />
+  </div>
+  <div class="contact-qrcode">
+    <strong>QQ群：932447741</strong>
+    <img
+      src="../assets/edffbeebd3f187a597bd541de98f994a.png"
+      alt="QQ群二维码"
+    />
+  </div>
+</div>

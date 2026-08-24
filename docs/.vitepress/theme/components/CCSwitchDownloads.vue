@@ -26,45 +26,18 @@ interface ReleaseManifest {
   }
 }
 
-const fallbackManifest: ReleaseManifest = {
-  schema_version: 1,
-  version: 'v3.19.1',
-  release_id: 363143829,
-  published_at: '2026-07-31T14:53:23Z',
-  synced_at: '2026-08-02T05:26:35Z',
-  release_url: 'https://github.com/farion1231/cc-switch/releases/tag/v3.19.1',
-  files: {
-    'windows-x64': {
-      name: 'CC-Switch-v3.19.1-Windows.msi',
-      url: '/downloads/CC-Switch-v3.19.1-Windows.msi',
-      size: 13_033_472,
-      sha256: 'cb13c9f716d4cd891690a1c1e6a07090eedf3a245a6c3750002cf84c3f3b36f1',
-      type: 'application/x-msdownload',
-      asset_id: 496_809_153,
-      updated_at: '2026-07-31T14:53:26Z',
-    },
-    'macos-universal': {
-      name: 'CC-Switch-v3.19.1-macOS.dmg',
-      url: '/downloads/CC-Switch-v3.19.1-macOS.dmg',
-      size: 27_019_362,
-      sha256: '77beef91bf12778845bc6fb66a60a8d93a85825cb9873a8bc925410602bde973',
-      type: 'application/x-apple-diskimage',
-      asset_id: 496_809_156,
-      updated_at: '2026-07-31T14:53:27Z',
-    },
-  },
-}
-
-const manifest = ref<ReleaseManifest>(fallbackManifest)
+const manifest = ref<ReleaseManifest | null>(null)
+const isLoading = ref(true)
 const loadFailed = ref(false)
 const manifestUrl = withBase('/downloads/cc-switch/latest.json')
+const officialReleaseUrl = 'https://github.com/farion1231/cc-switch/releases/latest'
 const route = useRoute()
 const mountedPagePath = route.data.relativePath
 let requestController: AbortController | undefined
 
-const windowsFile = computed(() => manifest.value.files['windows-x64'])
-const macosFile = computed(() => manifest.value.files['macos-universal'])
-const displayVersion = computed(() => manifest.value.version.replace(/^v/, ''))
+const windowsFile = computed(() => manifest.value?.files['windows-x64'])
+const macosFile = computed(() => manifest.value?.files['macos-universal'])
+const displayVersion = computed(() => manifest.value?.version.replace(/^v/, ''))
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -184,14 +157,17 @@ function updatePageLastUpdated(syncedAt: string): void {
 }
 
 onMounted(async () => {
-  requestController = new AbortController()
-  const timeoutId = window.setTimeout(() => requestController?.abort(), 8_000)
+  const controller = new AbortController()
+  requestController = controller
+  const timeoutId = window.setTimeout(() => controller.abort(), 8_000)
 
   try {
-    const response = await fetch(manifestUrl, {
+    const requestUrl = new URL(manifestUrl, window.location.origin)
+    requestUrl.searchParams.set('sync', Date.now().toString())
+    const response = await fetch(requestUrl, {
       headers: { Accept: 'application/json' },
       cache: 'no-store',
-      signal: requestController.signal,
+      signal: controller.signal,
     })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
@@ -201,9 +177,10 @@ onMounted(async () => {
     manifest.value = nextManifest
     updatePageLastUpdated(nextManifest.synced_at)
   } catch {
-    loadFailed.value = true
+    if (!controller.signal.aborted) loadFailed.value = true
   } finally {
     window.clearTimeout(timeoutId)
+    if (!controller.signal.aborted) isLoading.value = false
   }
 })
 
@@ -212,7 +189,7 @@ onBeforeUnmount(() => requestController?.abort())
 
 <template>
   <div class="cc-switch-downloads">
-    <p>
+    <p v-if="manifest">
       当前提供官方稳定版
       <a :href="manifest.release_url" target="_blank" rel="noreferrer">
         CC Switch v{{ displayVersion }}
@@ -221,32 +198,38 @@ onBeforeUnmount(() => requestController?.abort())
       Release 页面下载。
     </p>
 
-    <p v-if="loadFailed" role="status">
-      自动更新信息暂时不可用，以下显示 CC Switch v{{ displayVersion }} 的备用下载信息。
+    <p v-else-if="isLoading" role="status">正在获取 CC Switch 最新稳定版信息。</p>
+
+    <p v-else-if="loadFailed" role="status">
+      当前版本信息暂时无法获取，请前往
+      <a :href="officialReleaseUrl" target="_blank" rel="noreferrer">CC Switch 官方 Release</a>
+      页面下载最新稳定版。
     </p>
 
-    <ul>
-      <li>Windows</li>
-    </ul>
-    <FileCard
-      :name="windowsFile.name"
-      :file="windowsFile.url"
-      type="Windows x64 安装程序"
-      :size="formatSize(windowsFile.size)"
-      :sha256="windowsFile.sha256"
-    />
+    <template v-if="manifest && windowsFile && macosFile">
+      <ul>
+        <li>Windows</li>
+      </ul>
+      <FileCard
+        :name="windowsFile.name"
+        :file="windowsFile.url"
+        type="Windows x64 安装程序"
+        :size="formatSize(windowsFile.size)"
+        :sha256="windowsFile.sha256"
+      />
 
-    <hr />
+      <hr />
 
-    <ul>
-      <li>macOS</li>
-    </ul>
-    <FileCard
-      :name="macosFile.name"
-      :file="macosFile.url"
-      type="macOS Universal 磁盘映像"
-      :size="formatSize(macosFile.size)"
-      :sha256="macosFile.sha256"
-    />
+      <ul>
+        <li>macOS</li>
+      </ul>
+      <FileCard
+        :name="macosFile.name"
+        :file="macosFile.url"
+        type="macOS Universal 磁盘映像"
+        :size="formatSize(macosFile.size)"
+        :sha256="macosFile.sha256"
+      />
+    </template>
   </div>
 </template>
