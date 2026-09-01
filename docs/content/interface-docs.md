@@ -6,7 +6,7 @@ sidebar: false
 
 # 接口文档
 
-Geek API 提供与 OpenAI API 兼容的模型调用接口。本页介绍 API Key 认证、模型查询、文本生成、流式响应、图像生成、图像编辑及常见错误处理。
+Geek API 提供与 OpenAI API 兼容的模型调用接口。本页介绍 API Key 认证、模型查询、文本生成、流式响应、图像生成、异步图像生成、图像编辑及常见错误处理。
 
 > 模型和可用能力可能随服务配置变化，调用前请使用 `GET /v1/models` 查询当前 API Key 可访问的模型。
 
@@ -447,6 +447,232 @@ Content-Type: application/json
 
 图片响应可能达到数 MB。不要把完整 Base64 内容写入应用日志、错误上报或数据库普通文本字段；应尽快解码成文件或上传到对象存储。
 
+## 异步图像生成
+
+接口：
+
+```text
+POST /v1/images/generations/async
+```
+
+异步图像生成适合在服务端、工作流或自动化任务中使用。提交接口会快速返回任务信息，客户端随后通过轮询接口查询任务状态；图片生成完成后，结果中返回图片 URL，而不是大块 `b64_json`。
+
+调用前必须使用具备生图权限的 API Key，并通过 `/v1/models` 确认该 API Key 可以看到准备调用的图像模型。OpenAI 生图分组通常使用 `gpt-image-*` 模型；如果管理员配置了其他支持生图的平台，也应以 `/v1/models` 返回结果为准。
+
+### 提交异步任务
+
+```http
+POST /v1/images/generations/async HTTP/1.1
+Host: geekapi.cc
+Authorization: Bearer <API_KEY>
+Content-Type: application/json
+
+{
+  "model": "gpt-image-1",
+  "prompt": "A clean product photo of a glass teapot on a wooden table",
+  "size": "1024x1024"
+}
+```
+
+也可以使用 `curl` 快速验证：
+
+```bash
+export GEEK_API_KEY="sk-请替换为实际值"
+
+curl -i "https://geekapi.cc/v1/images/generations/async" \
+  -H "Authorization: Bearer ${GEEK_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-image-1",
+    "prompt": "A clean product photo of a glass teapot on a wooden table",
+    "size": "1024x1024"
+  }'
+```
+
+提交成功时通常返回 HTTP `202`，并带有轮询地址和建议等待时间：
+
+```http
+HTTP/2 202
+Location: /v1/images/tasks/imgtask_xxx
+Retry-After: 3
+Cache-Control: no-store
+```
+
+响应体示例：
+
+```json
+{
+  "id": "imgtask_xxx",
+  "object": "image.generation.task",
+  "task_id": "imgtask_xxx",
+  "status": "processing",
+  "poll_url": "/v1/images/tasks/imgtask_xxx",
+  "created_at": 1788275359,
+  "expires_at": 1788361759
+}
+```
+
+字段说明：
+
+| 字段         | 类型    | 说明                                                         |
+| ------------ | ------- | ------------------------------------------------------------ |
+| `id`         | string  | 任务 ID，通常与 `task_id` 相同                               |
+| `task_id`    | string  | 查询任务状态时使用的任务 ID                                  |
+| `object`     | string  | 对象类型，常见值为 `image.generation.task`                   |
+| `status`     | string  | 当前任务状态，常见值为 `processing`、`completed`、`failed`   |
+| `poll_url`   | string  | 轮询地址；这是相对路径，需要拼接同一个 API 域名              |
+| `created_at` | integer | 任务创建时间，Unix 秒级时间戳                                |
+| `expires_at` | integer | 任务过期时间，Unix 秒级时间戳；过期后可能无法继续查询或下载 |
+
+### 轮询任务结果
+
+接口：
+
+```text
+GET /v1/images/tasks/{task_id}
+```
+
+轮询接口只支持 `GET`。如果误用 `POST /v1/images/tasks/{task_id}`，可能得到普通路由层的 `404 page not found`；这表示请求方法不匹配，不代表任务已经失败。
+
+```bash
+TASK_ID="imgtask_xxx"
+
+curl -i "https://geekapi.cc/v1/images/tasks/${TASK_ID}" \
+  -H "Authorization: Bearer ${GEEK_API_KEY}"
+```
+
+处理中响应示例：
+
+```json
+{
+  "id": "imgtask_xxx",
+  "object": "image.generation.task",
+  "task_id": "imgtask_xxx",
+  "status": "processing",
+  "poll_url": "/v1/images/tasks/imgtask_xxx",
+  "created_at": 1788275359,
+  "expires_at": 1788361759
+}
+```
+
+完成响应示例：
+
+```json
+{
+  "id": "imgtask_xxx",
+  "object": "image.generation.task",
+  "task_id": "imgtask_xxx",
+  "status": "completed",
+  "http_status": 200,
+  "image_url": "https://example.com/path/to/image.png",
+  "result": {
+    "data": [
+      {
+        "url": "https://example.com/path/to/image.png"
+      }
+    ]
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{
+  "id": "imgtask_xxx",
+  "object": "image.generation.task",
+  "task_id": "imgtask_xxx",
+  "status": "failed",
+  "http_status": 400,
+  "error": {
+    "message": "Image generation is not enabled for this group",
+    "type": "permission_error"
+  }
+}
+```
+
+客户端处理建议：
+
+- 使用提交任务时的同一个 API Key 轮询；换 Key 查询同一个 `task_id` 会返回 `404 image task not found`，这是预期的任务所有权隔离。
+- `poll_url` 是相对路径，应拼接到同一个域名，例如 `https://geekapi.cc/v1/images/tasks/{task_id}`。
+- 优先按响应头 `Retry-After` 控制轮询间隔；没有该响应头时，建议每 3 秒查询一次，并设置总超时时间。
+- `completed` 状态下优先读取 `image_url`，也可以兼容读取 `result.data[0].url`。
+- 异步结果不应返回大块 `b64_json`；客户端应下载 `image_url`，或把该 URL 交给后续业务流程处理。
+- 图片 URL 可能有有效期，应在 `expires_at` 前完成下载、转存或展示。
+
+### 一键验收脚本
+
+下面的脚本会提交任务、轮询结果，并在完成后检查图片 URL 的响应头：
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE="${BASE:-https://geekapi.cc}"
+API_KEY="${API_KEY:?请先 export API_KEY=sk-...}"
+
+submit=$(curl -sS "${BASE}/v1/images/generations/async" \
+  -H "Authorization: Bearer ${API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-image-1",
+    "prompt": "A small robot painting a sunrise, studio lighting",
+    "size": "1024x1024"
+  }')
+
+echo "${submit}" | jq .
+task_id=$(echo "${submit}" | jq -r '.task_id // .id')
+
+if [[ -z "${task_id}" || "${task_id}" == "null" ]]; then
+  echo "missing task_id in submit response"
+  exit 1
+fi
+
+for i in {1..120}; do
+  result=$(curl -sS "${BASE}/v1/images/tasks/${task_id}" \
+    -H "Authorization: Bearer ${API_KEY}")
+
+  status=$(echo "${result}" | jq -r '.status')
+  echo "[${i}] status=${status}"
+
+  if [[ "${status}" == "completed" ]]; then
+    echo "${result}" | jq .
+    image_url=$(echo "${result}" | jq -r '.image_url // .result.data[0].url')
+    echo "image_url=${image_url}"
+    curl -I "${image_url}"
+    exit 0
+  fi
+
+  if [[ "${status}" == "failed" ]]; then
+    echo "${result}" | jq .
+    exit 1
+  fi
+
+  sleep 3
+done
+
+echo "timeout waiting for image task"
+exit 1
+```
+
+重点验收项：
+
+1. `POST /v1/images/generations/async` 很快返回 `202`，不会等图片生成完成。
+2. `GET /v1/images/tasks/{task_id}` 能从 `processing` 变为 `completed` 或 `failed`。
+3. 成功结果里有 `image_url` 或 `result.data[].url`，且没有完整 `b64_json`。
+4. 图片 URL 能打开，`curl -I` 返回 `200` 或对象存储签名 URL 的正常响应。
+5. 使用另一枚 API Key 查询同一个 `task_id` 时，应该返回 `404 image task not found`。
+
+### 常见排查
+
+| 现象或错误                                                | 说明与处理方式                                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `POST /v1/images/tasks/{task_id}` 返回 `404 page not found` | 轮询接口请求方法错了；改用 `GET /v1/images/tasks/{task_id}`                    |
+| JSON 错误为 `image task not found`                        | 任务不存在、已过期，或不是使用提交任务时的同一枚 API Key 查询                  |
+| `async image tasks are not enabled`                       | 异步任务或对象存储配置未启用，请联系管理员检查服务端配置                       |
+| `Images API is not supported for this platform`           | 当前 API Key 所属平台不支持 Images API，请更换具备生图权限的分组或模型         |
+| 一直停留在 `processing`                                   | 按 `Retry-After` 或 3 秒间隔继续轮询；超过业务超时时间后记录 `X-Request-ID` 排查 |
+
 ## 图像编辑
 
 接口：
@@ -538,7 +764,7 @@ HTTP/2 400
 }
 ```
 
-> 异步图像生成和编辑目前尚未开放，请使用同步的 `/v1/images/generations` 和 `/v1/images/edits`。
+目前图像编辑接口为同步接口；如需长耗时任务编排，请在业务侧封装队列并调用同步 `/v1/images/edits`。
 
 ## 请求追踪
 
