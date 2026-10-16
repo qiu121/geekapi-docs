@@ -24,7 +24,7 @@ sidebar: false
 
 ### 安装并配置 CC Switch
 
-CC Switch 是后续配置命令行和开发工具的前置工具。它负责保存、切换并应用 GeekAPI 配置，实际对话或编程操作仍在 Codex CLI、Codex Desktop 等客户端中完成。
+本手册中的 Codex CLI、Codex Desktop 使用 CC Switch 保存、切换并应用 GeekAPI 配置。MiniMax Code、Kimi Code、WorkBuddy AI、Qoder、TRAE 和 Xiaomi MiMo 则直接在应用内配置，无需先安装 CC Switch。
 
 <CCSwitchDownloads />
 
@@ -147,7 +147,38 @@ curl --fail-with-body -sS 'https://geekapi.cc/v1/models' \
 
 ## 三、客户端/CLI使用指南
 
-CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch 管理 GeekAPI 配置；支持在应用内添加服务商的图形客户端，可以按照对应章节直接配置。
+CC Switch 是配置管理工具；实际对话在客户端中完成。请按下面对应的客户端章节操作，不同应用的服务商配置不会自动互相同步。
+
+### 桌面客户端接入速查
+
+以下六款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
+
+按“首页 → 设置 → API 与模型 → 保存 → 会话选用”完成配置。图中编号、红框和箭头对应操作位置，**点击截图可查看大图**。
+
+| 桌面客户端 | 参考版本 | 接入入口 | API 地址 |
+| --- | --- | --- | --- |
+| [MiniMax Code](#minimax-code) | 3.1.1 | 设置 → 用量与模型 → 自定义模型 | `https://geekapi.cc` |
+| [Kimi Code](#kimi-code) | 1.1.0 | 设置 → 模型供应商 | `https://geekapi.cc` |
+| [WorkBuddy AI](#workbuddy-ai) | 5.7.6 | 设置 → 模型 → 添加模型 | `https://geekapi.cc` |
+| [Qoder](#qoder) | 0.4.8 | 设置 → 模型 → 添加模型 | `https://geekapi.cc/v1` |
+| [TRAE](#trae) | 3.6.4 | 设置 → 模型 → 添加模型 → 自定义模型 | `https://geekapi.cc/v1` |
+| [Xiaomi MiMo / MiMo Code](#mimo-code) | 26.1014.140704 | 设置 → 模型 → 添加供应商 | `https://geekapi.cc` |
+
+地址应按各节填写，不要重复拼接 `/v1`、`/responses` 或 `/chat/completions`。标准接口路径见[接口文档的接入信息](/reference/#接入信息)。
+
+开始前准备好本站 API Key，以及该 Key 可用的**文本模型 ID**。桌面应用的品牌不限制你必须使用同名模型，也不表示本站一定提供该品牌的模型。API Key 的分组和权限决定实际可用模型，查询方式见[查看可用模型](#查看可用模型)。
+
+::: tip 模型参数按实际能力填写
+截图中的模型 ID 和能力参数仅供示例。模型 ID 必须来自你的可用模型列表；上下文、最大输出 Token、推理等级和附件类型应按所选模型的实际能力填写，不清楚的可选项先保留默认值。
+:::
+
+配置后，在新会话中明确选中 GeekAPI 下的模型，先发送下面这条指令：
+
+```text
+只回复“连接成功”，不要读取文件、运行命令或调用其他工具。
+```
+
+收到正常回复后，到本站“使用记录”核对请求时间和模型。仅看到“获取模型成功”或“测试连接成功”，还需要完成这一步，才能确认实际会话使用了本站配置。连接测试和对话可能产生少量用量。
 
 ### Cherry Studio
 
@@ -210,6 +241,229 @@ CC Switch 不属于客户端。命令行和开发工具统一通过 CC Switch �
 ![e456c7ad64e205935a57704df1f65dd2.png](../assets/e456c7ad64e205935a57704df1f65dd2.png)
 
 ![image.png](../assets/image-18.png)
+
+### MiniMax Code {#minimax-code}
+
+本节介绍 **MiniMax Code 桌面应用**的自定义模型接入。
+
+**第 1 步：从首页进入设置**
+
+点击左下角账号，在展开的菜单中点击 **设置**。
+
+[![MiniMax Code：第 1 步，从首页账号菜单进入设置](/desktop-clients/minimax-01-home.webp)](/desktop-clients/minimax-01-home.webp)
+
+**第 2 步：打开自定义模型**
+
+在设置侧栏选择 **用量与模型**，切换到 **自定义模型**，点击 **添加模型**。
+
+[![MiniMax Code：第 2 步，用量与模型、自定义模型和添加模型入口](/desktop-clients/minimax-02-models.webp)](/desktop-clients/minimax-02-models.webp)
+
+**第 3 步：选择自定义提供商**
+
+展开“提供商”下拉菜单，滚动到列表底部，选择 **其他**，随后填写提供商名称 `GeekAPI`。
+
+[![MiniMax Code：第 3 步，提供商列表底部选择其他](/desktop-clients/minimax-03-provider-type.webp)](/desktop-clients/minimax-03-provider-type.webp)
+
+**第 4 步：填写 API、添加模型并保存**
+
+把 API 格式改为 **OpenAI Responses**，接口地址填写 `https://geekapi.cc`，API Key 填写本站 Key。普通接入无需添加自定义 Headers。
+
+点击 **自动获取**读取模型，或点击模型区域的 **添加**手动填写模型 ID。按实际能力设置上下文窗口、最大输出 Token、推理等级和支持的附件，检查后点击 **保存**。
+
+[![MiniMax Code：第 4 步，配置 Responses、根地址、密钥和模型后保存](/desktop-clients/minimax-04-api.webp)](/desktop-clients/minimax-04-api.webp)
+
+**第 5 步：返回首页选用模型**
+
+保存后确认模型处于启用状态，可在模型列表点击 **测试模型连通性**。点击 **返回应用**，新建任务，在图中标注的模型入口展开菜单，选择 GeekAPI 下的模型，再发送本章前面的测试指令。
+
+[![MiniMax Code：第 5 步，新建任务及输入框旁的模型选择入口](/desktop-clients/minimax-05-select-model.webp)](/desktop-clients/minimax-05-select-model.webp)
+
+**注意：** “M Plan”和自定义模型是不同的模型来源。添加 GeekAPI 后仍要在会话中选择对应模型。若只看到 API Key、看不到接口地址，检查提供商是否选成了预设厂商，应选择“其他”。
+
+### Kimi Code {#kimi-code}
+
+本节介绍 **Kimi Code Desktop** 的模型供应商配置。安装入口见 [Kimi Code 桌面版官方快速开始](https://www.kimi.com/code/docs/kimi-code-desktop/getting-started.html)。
+
+**第 1 步：从首页打开设置**
+
+点击首页左下角的齿轮 **设置**。
+
+[![Kimi Code：第 1 步，首页左下角的设置入口](/desktop-clients/kimi-01-home.webp)](/desktop-clients/kimi-01-home.webp)
+
+**第 2 步：添加模型供应商**
+
+在设置侧栏点击 **模型供应商**，再点击 **添加供应商**。如果已经添加 GeekAPI，可直接点击对应行编辑。
+
+[![Kimi Code：第 2 步，模型供应商与添加供应商入口](/desktop-clients/kimi-02-providers.webp)](/desktop-clients/kimi-02-providers.webp)
+
+**第 3 步：填写 API 与模型并保存**
+
+名称填写 `GeekAPI`，**API 协议**选择 `OpenAI`，API Key 填写本站 Key，**Base URL**填写 `https://geekapi.cc`。
+
+点击 **获取模型列表**，或点击 **添加模型**手动填写。每行的“模型 ID”和“上下文”是必填项，“显示名”可选；上下文填写所选模型支持的 Token 数。核对后点击 **保存**。
+
+[![Kimi Code：第 3 步，OpenAI 协议、Base URL、模型列表及保存按钮](/desktop-clients/kimi-03-api.webp)](/desktop-clients/kimi-03-api.webp)
+
+**第 4 步：在新会话选用模型**
+
+关闭设置，创建新会话并选择工作区。点击输入框旁的模型菜单，在 **GeekAPI** 分组中选中模型，再发送测试指令。
+
+[![Kimi Code：第 4 步，首页模型菜单中的 GeekAPI 分组](/desktop-clients/kimi-04-select-model.webp)](/desktop-clients/kimi-04-select-model.webp)
+
+**注意：** “Kimi 订阅”是内置供应商，自定义 GeekAPI 应添加在“自定义供应商”区域。客户端登录状态或 Kimi 会员状态不能代替本站 API Key；模型显示名也不能代替模型 ID。
+
+### WorkBuddy AI {#workbuddy-ai}
+
+本节介绍 **WorkBuddy AI** 桌面版的自定义模型配置，下载入口：[WorkBuddy AI](https://www.workbuddy.ai/)。
+
+**第 1 步：从首页进入设置**
+
+点击左下角账号，再点击菜单中的 **设置**。本版本会打开独立的设置窗口。
+
+[![WorkBuddy AI：第 1 步，首页账号菜单和设置入口](/desktop-clients/workbuddy-01-home.webp)](/desktop-clients/workbuddy-01-home.webp)
+
+**第 2 步：添加自定义模型**
+
+在设置窗口左侧选择 **模型**，点击“自定义模型”区域的 **添加模型**。
+
+[![WorkBuddy AI：第 2 步，独立设置窗口中的模型页](/desktop-clients/workbuddy-02-models.webp)](/desktop-clients/workbuddy-02-models.webp)
+
+**第 3 步：填写 API、测试并保存**
+
+供应商选择 **自定义**，**接口地址**填写 `https://geekapi.cc`，API Key 填写本站 Key，**模型名称**填写本站返回的模型 ID。
+
+在“高级配置”中按实际能力选择工具调用、图片输入和思考模式等选项；普通 OpenAI 兼容接入无需开启“自定义协议”。点击 **测试连接**，检查结果后点击 **保存**。
+
+[![WorkBuddy AI：第 3 步，自定义供应商、接口地址、模型 ID、测试连接和保存](/desktop-clients/workbuddy-03-api.webp)](/desktop-clients/workbuddy-03-api.webp)
+
+**第 4 步：返回主窗口选用模型**
+
+关闭设置窗口，新建任务，展开输入框右下方的模型菜单，在 **自定义模型** 分组中选中刚配置的模型，再发送测试指令。
+
+[![WorkBuddy AI：第 4 步，首页模型菜单中的自定义模型](/desktop-clients/workbuddy-04-select-model.webp)](/desktop-clients/workbuddy-04-select-model.webp)
+
+**注意：** 表单写的是“模型名称”，这里实际需要模型参数值，例如本站返回的 `gpt-6-astra`，不能填写 `GeekAPI` 或自取的中文名称。如果界面明确要求完整接口地址，请按该版本提示和[接口文档](/reference/#文本生成-chat-completions)核对。
+
+### Qoder {#qoder}
+
+以下步骤适用于 **Qoder 桌面版 0.4.8**，下载入口：[Qoder](https://qoder.com/)。
+
+**第 1 步：从首页进入设置**
+
+点击左下角用户菜单，选择 **设置**。
+
+[![Qoder：第 1 步，首页用户菜单中的设置](/desktop-clients/qoder-01-home.webp)](/desktop-clients/qoder-01-home.webp)
+
+**第 2 步：打开模型管理**
+
+在设置侧栏选择 **模型**，点击右上角的 **添加模型**。
+
+[![Qoder：第 2 步，模型设置和添加模型按钮](/desktop-clients/qoder-02-models.webp)](/desktop-clients/qoder-02-models.webp)
+
+**第 3 步：选择兼容供应商**
+
+展开供应商下拉菜单，在底部“自定义”分组选择 **OpenAI Compatible**。
+
+[![Qoder：第 3 步，自定义分组中的 OpenAI Compatible](/desktop-clients/qoder-03-provider-type.webp)](/desktop-clients/qoder-03-provider-type.webp)
+
+**第 4 步：填写协议、API 和模型 ID**
+
+**API 类型**选择 **Responses API**，**接口地址（Base URL）** 填写 `https://geekapi.cc/v1`。填写本站 API Key 和准确的 **Model ID**；如需多个模型，可点击 **添加 Model ID**。核对后点击 **下一步**。
+
+[![Qoder：第 4 步，Responses API、Base URL、API Key 和 Model ID](/desktop-clients/qoder-04-api.webp)](/desktop-clients/qoder-04-api.webp)
+
+**第 5 步：配置模型能力并校验保存**
+
+核对显示名称、支持的上下文窗口和默认上下文窗口，按模型能力选择“视觉”和“思考模式”。界面默认的 `200K` 不代表模型的服务端上限。填写完整后点击 **校验并添加模型**。
+
+[![Qoder：第 5 步，模型能力及校验并添加模型按钮](/desktop-clients/qoder-05-capabilities.webp)](/desktop-clients/qoder-05-capabilities.webp)
+
+校验成功后返回任务页面，在模型菜单中选择新增模型，再发送测试指令。
+
+**注意：** 若所选模型仅支持 Chat Completions，应在第 4 步改选 **Chat Completions API**；不要选择会固定官方地址的厂商预设。
+
+### TRAE {#trae}
+
+本节对应 **TRAE 桌面版 3.6.4** 的 Agent 界面，官方入口：[TRAE](https://www.trae.ai/)。
+
+**第 1 步：从首页打开设置**
+
+点击左下角账号，选择 **设置**。
+
+[![TRAE：第 1 步，首页账号菜单和设置入口](/desktop-clients/trae-01-home.webp)](/desktop-clients/trae-01-home.webp)
+
+**第 2 步：进入模型管理**
+
+在设置侧栏选择 **模型**，点击 **添加模型**。
+
+[![TRAE：第 2 步，模型页与添加模型按钮](/desktop-clients/trae-02-models.webp)](/desktop-clients/trae-02-models.webp)
+
+**第 3 步：选择自定义模型**
+
+展开供应商列表，选择顶部的 **自定义模型**。
+
+[![TRAE：第 3 步，供应商列表中的自定义模型](/desktop-clients/trae-03-provider-type.webp)](/desktop-clients/trae-03-provider-type.webp)
+
+**第 4 步：填写 API 并添加模型**
+
+**API 格式**选择 **OpenAI Responses API**，保持 **完整 URL**开关关闭。**自定义请求地址**填写 `https://geekapi.cc/v1`，不要以 `/` 结尾；界面会自动补上 `/responses`。
+
+填写本站返回的 **模型 ID**，“模型展示名称”可写成 `GeekAPI / 模型ID`，**API 密钥**填写本站 Key。按需检查“高级配置”，点击 **添加模型**完成校验和保存；界面提示连通性测试会产生少量 Token 用量。
+
+[![TRAE：第 4 步，Responses 协议、地址、模型 ID、密钥和添加模型按钮](/desktop-clients/trae-04-api.webp)](/desktop-clients/trae-04-api.webp)
+
+**地址示例：**
+
+```text
+API 格式：OpenAI Responses API
+完整 URL：关闭
+填写地址：https://geekapi.cc/v1
+最终请求：https://geekapi.cc/v1/responses
+```
+
+如果选择 **OpenAI Chat Completions 格式**，同样填写 `https://geekapi.cc/v1`，应用自动追加 `/chat/completions`。不要在关闭“完整 URL”的情况下填写完整端点，否则可能重复拼接路径。
+
+**第 5 步：在新任务中选用模型**
+
+返回应用，打开输入框旁的模型菜单，在 **自定义模型** 分组中选择 GeekAPI 模型，再发送测试指令。模型在菜单中的名称由“模型展示名称”决定。
+
+[![TRAE：第 5 步，首页模型菜单中的 GeekAPI 模型](/desktop-clients/trae-05-select-model.webp)](/desktop-clients/trae-05-select-model.webp)
+
+### Xiaomi MiMo / MiMo Code {#mimo-code}
+
+桌面应用名称为 **Xiaomi MiMo**，下载入口：[Xiaomi MiMo 桌面客户端](https://mimo.xiaomimimo.com/desktop/)。以下介绍自定义模型的配置步骤。
+
+**第 1 步：从首页进入设置**
+
+点击左下角账号，在菜单中选择 **设置**。
+
+[![Xiaomi MiMo：第 1 步，首页账号菜单中的设置](/desktop-clients/mimo-01-home.webp)](/desktop-clients/mimo-01-home.webp)
+
+**第 2 步：添加供应商并填写 API**
+
+在设置侧栏选择 **模型**，点击 **添加供应商**。供应商 ID 可填写 `geekapi`，名称可填写 `GeekAPI`。**接口地址**填写 `https://geekapi.cc`，**接口协议**选择 **/responses (OpenAI格式)**，API Key 填写本站 Key。
+
+[![Xiaomi MiMo：第 2 步，添加供应商、根地址、Responses 协议与密钥](/desktop-clients/mimo-02-providers.webp)](/desktop-clients/mimo-02-providers.webp)
+
+**第 3 步：添加或编辑模型**
+
+向下滚动到“模型列表”，点击 **添加模型**；已有模型可点击右侧编辑按钮。填写模型 ID、展示名、上下文和输出上限，按实际能力选择输入类型，先点击弹窗中的 **保存**。
+
+[![Xiaomi MiMo：第 3 步，模型 ID、展示名、能力参数和模型保存按钮](/desktop-clients/mimo-03-model.webp)](/desktop-clients/mimo-03-model.webp)
+
+**第 4 步：检查连接并保存供应商**
+
+点击 **测试连接**，检查状态和返回的模型数量；核对模型列表后，再点击供应商区域底部的 **保存**。返回的模型数量取决于 API Key 的权限。
+
+[![Xiaomi MiMo：第 4 步，测试连接、模型列表和供应商保存按钮](/desktop-clients/mimo-04-save.webp)](/desktop-clients/mimo-04-save.webp)
+
+**第 5 步：在会话中选用模型**
+
+关闭设置，打开输入框旁的模型菜单，在 **geekapi** 分组中选择模型，再发送测试指令。
+
+[![Xiaomi MiMo：第 5 步，首页模型菜单中的 geekapi 分组](/desktop-clients/mimo-05-select-model.webp)](/desktop-clients/mimo-05-select-model.webp)
+
+**注意：** 若对话仍提示“未开通会员或会员已到期”，先核对当前是否选中了官方内置模型，再切换到自定义 GeekAPI 模型；客户端会员与本站余额分别管理。
 
 ### Codex CLI
 
@@ -331,6 +585,10 @@ grok --version
 | 并发问题               | 默认并发为10，订阅套餐会有更高的 并发数                                 |
 | 网站短时间内自动退出   | 开发人员专门配置的安全设置，防止异地登录。你可能ip有变化或者使用VPN     |
 | CC Switch 切换后不生效 | 确认点击了“应用”，关闭并重新打开客户端，检查客户端是否读取了正确配置。  |
+| 桌面客户端找不到 Base URL | 进入“自定义模型/供应商”；MiniMax 选择“其他”，Qoder 选择“OpenAI Compatible”，TRAE 选择“自定义模型”。 |
+| 模型列表能获取，但对话失败 | 检查会话选中的模型、API 协议、Key 的文本分组权限；获取列表不等于生成或工具调用成功。 |
+| 配好 GeekAPI 仍提示官方会员不足 | 在当前会话的模型菜单中切换到自定义供应商下的模型；客户端会员与本站余额是两套账户。 |
+| 上下文或思考参数报错 | 按所选模型支持范围设置，不要照抄截图中的 Token 上限、推理等级或附件能力。 |
 
 ## 六、安全建议
 
@@ -352,7 +610,7 @@ grok --version
 
 ---
 
-**快速开始：** 注册 → 登录 → 充值 → 创建 API Key → 查看模型 ID → 配置 Cherry Studio / CC Switch → 发送测试消息。
+**快速开始：** 注册 → 登录 → 充值 → 创建 API Key → 查看模型 ID → 配置所选客户端（或通过 CC Switch 应用配置）→ 发送测试消息。
 
 说明：页面名称、支付方式、模型价格和 API 地址请以你的本站实际页面及公告为准。
 
