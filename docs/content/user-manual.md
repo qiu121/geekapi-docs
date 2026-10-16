@@ -24,7 +24,7 @@ sidebar: false
 
 ### 安装并配置 CC Switch
 
-本手册中的 Codex CLI、Codex Desktop 使用 CC Switch 保存、切换并应用 GeekAPI 配置。MiniMax Code、Kimi Code、WorkBuddy AI、Qoder、TRAE 和 Xiaomi MiMo 则直接在应用内配置，无需先安装 CC Switch。
+本手册中的 Codex CLI、Codex Desktop 使用 CC Switch 保存、切换并应用 GeekAPI 配置。MiniMax Code、Kimi Code、WorkBuddy AI、Qoder、TRAE、Xiaomi MiMo 和 DeepSeek Harness 则直接在应用内配置，无需先安装 CC Switch。
 
 <CCSwitchDownloads />
 
@@ -151,7 +151,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 ### 桌面客户端接入速查
 
-以下六款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
+以下七款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
 
 按“首页 → 设置 → API 与模型 → 保存 → 会话选用”完成配置。图中编号、红框和箭头对应操作位置，**点击截图可查看大图**。
 
@@ -163,6 +163,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 | [Qoder](#qoder) | 0.4.8 | 设置 → 模型 → 添加模型 | `https://geekapi.cc/v1` |
 | [TRAE](#trae) | 3.6.4 | 设置 → 模型 → 添加模型 → 自定义模型 | `https://geekapi.cc/v1` |
 | [Xiaomi MiMo / MiMo Code](#mimo-code) | 26.1014.140704 | 设置 → 模型 → 添加供应商 | `https://geekapi.cc` |
+| [DeepSeek Harness](#deepseek-harness) | 0.2.0-rc.2 | 设置 → 模型 → 添加模型提供商 → 自定义模型 API | `https://geekapi.cc/v1` |
 
 地址应按各节填写，不要重复拼接 `/v1`、`/responses` 或 `/chat/completions`。标准接口路径见[接口文档的接入信息](/reference/#接入信息)。
 
@@ -465,6 +466,60 @@ API 格式：OpenAI Responses API
 
 **注意：** 若对话仍提示“未开通会员或会员已到期”，先核对当前是否选中了官方内置模型，再切换到自定义 GeekAPI 模型；客户端会员与本站余额分别管理。
 
+### DeepSeek Harness {#deepseek-harness}
+
+以下步骤适用于 **DeepSeek Harness 0.2.0-rc.2** 桌面版。
+
+**第 1 步：从首页进入设置**
+
+点击左下角账号菜单，选择 **设置**。
+
+[![DeepSeek Harness：第 1 步，首页账号菜单中的设置入口](/desktop-clients/deepseek-harness-01-home.webp)](/desktop-clients/deepseek-harness-01-home.webp)
+
+**第 2 步：添加模型提供商**
+
+在设置侧栏选择 **模型**，点击 **添加模型提供商**。已有配置可以点击对应提供商旁的 **编辑**。
+
+[![DeepSeek Harness：第 2 步，模型设置和添加模型提供商按钮](/desktop-clients/deepseek-harness-02-providers.webp)](/desktop-clients/deepseek-harness-02-providers.webp)
+
+**第 3 步：切换到自定义 API**
+
+在添加窗口底部点击 **自定义模型 API**，进入可填写地址的表单。
+
+[![DeepSeek Harness：第 3 步，自定义模型 API 入口](/desktop-clients/deepseek-harness-03-provider-type.webp)](/desktop-clients/deepseek-harness-03-provider-type.webp)
+
+**第 4 步：填写 API 与模型目录**
+
+**Provider ID** 填写以小写字母开头、与已有提供商不重复的标识，例如 `geekapi` 或 `geekapi-example`；**显示名称**填写 `GeekAPI`。
+
+**API 地址**填写 `https://geekapi.cc/v1`，**API 协议**选择 **OpenAI Chat Completions**，**API 密钥**填写本站 Key。在 **模型目录**中点击 **获取可用模型**，或点击 **添加模型**手动填写该 Key 可用的模型 ID。显示名称可写成 `GeekAPI / 模型ID`。
+
+[![DeepSeek Harness：第 4 步，Provider ID、地址、协议、密钥与模型目录](/desktop-clients/deepseek-harness-04-api.webp)](/desktop-clients/deepseek-harness-04-api.webp)
+
+```text
+API 协议：OpenAI Chat Completions
+API 地址：https://geekapi.cc/v1
+对应接口：https://geekapi.cc/v1/chat/completions
+```
+
+“API 地址”填写基础地址，不要填上面示例中的完整接口路径。协议菜单还提供 **OpenAI Responses** 和 **Anthropic Messages**；应按本站所选模型支持的协议选择，不能仅靠切换协议让模型获得对应能力。
+
+**第 5 步：核对模型能力并保存**
+
+点击模型行右侧的 **模型选项**箭头，展开上下文窗口、最大输出 token 数和输入类型。按实际能力设置，不确定的可选项先保持默认。完成后滚动到表单底部，点击第 4 步图中标注的 **创建提供商**保存。
+
+[![DeepSeek Harness：第 5 步，展开模型选项填写上下文、输出及输入类型](/desktop-clients/deepseek-harness-05-capabilities.webp)](/desktop-clients/deepseek-harness-05-capabilities.webp)
+
+输入框中的 `256K`、`32K` 是占位提示，不代表模型上限。“文本”为必选输入类型；只有确认模型支持图片时才勾选“图片”。
+
+**第 6 步：在新会话选用模型**
+
+关闭设置并新建会话，点击输入框旁的当前模型，再进入 **模型** 菜单，搜索并选择 GeekAPI 下的模型。发送本章前面的测试指令，并到本站使用记录核对请求。
+
+[![DeepSeek Harness：第 6 步，在首页模型菜单中搜索 GeekAPI 模型](/desktop-clients/deepseek-harness-06-select-model.webp)](/desktop-clients/deepseek-harness-06-select-model.webp)
+
+已有配置可在 **设置 → 模型**中点击提供商旁的 **编辑**，展开 **自定义设置**后修改 API 地址、协议和模型目录。列表显示“API 密钥已配置”时，不要仅因编辑框为空就判断密钥丢失。
+
 ### Codex CLI
 
 Codex CLI 是 OpenAI 官方推出的终端编程工具，支持 macOS、Linux 和 Windows。请通过以下官方入口了解和下载：
@@ -585,7 +640,7 @@ grok --version
 | 并发问题               | 默认并发为10，订阅套餐会有更高的 并发数                                 |
 | 网站短时间内自动退出   | 开发人员专门配置的安全设置，防止异地登录。你可能ip有变化或者使用VPN     |
 | CC Switch 切换后不生效 | 确认点击了“应用”，关闭并重新打开客户端，检查客户端是否读取了正确配置。  |
-| 桌面客户端找不到 Base URL | 进入“自定义模型/供应商”；MiniMax 选择“其他”，Qoder 选择“OpenAI Compatible”，TRAE 选择“自定义模型”。 |
+| 桌面客户端找不到 Base URL | 进入“自定义模型/供应商”；MiniMax 选择“其他”，Qoder 选择“OpenAI Compatible”，TRAE 选择“自定义模型”，DeepSeek Harness 选择“自定义模型 API”（编辑已有配置时展开“自定义设置”）。 |
 | 模型列表能获取，但对话失败 | 检查会话选中的模型、API 协议、Key 的文本分组权限；获取列表不等于生成或工具调用成功。 |
 | 配好 GeekAPI 仍提示官方会员不足 | 在当前会话的模型菜单中切换到自定义供应商下的模型；客户端会员与本站余额是两套账户。 |
 | 上下文或思考参数报错 | 按所选模型支持范围设置，不要照抄截图中的 Token 上限、推理等级或附件能力。 |
