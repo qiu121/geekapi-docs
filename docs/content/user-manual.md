@@ -153,19 +153,19 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 以下七款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
 
-按“首页 → 设置 → API 与模型 → 保存 → 会话选用”完成配置。图中编号、红框和箭头对应操作位置，**点击截图可查看大图**。
+按“首页 → 设置 → API 与模型 → 保存 → 会话选用”完成配置。红框标出关键操作位置，具体说明见各步骤正文，**点击截图可查看大图**。
 
 | 桌面客户端 | 参考版本 | 接入入口 | API 地址 |
 | --- | --- | --- | --- |
-| [MiniMax Code](#minimax-code) | 3.1.1 | 设置 → 用量与模型 → 自定义模型 | `https://geekapi.cc` |
+| [MiniMax Code](#minimax-code) | 3.1.2 | 设置 → 用量与模型 → 自定义模型 | `https://geekapi.cc` |
 | [Kimi Code](#kimi-code) | 1.1.0 | 设置 → 模型供应商 | `https://geekapi.cc` |
-| [WorkBuddy AI](#workbuddy-ai) | 5.7.6 | 设置 → 模型 → 添加模型 | `https://geekapi.cc` |
-| [Qoder](#qoder) | 0.4.8 | 设置 → 模型 → 添加模型 | `https://geekapi.cc/v1` |
-| [TRAE](#trae) | 3.6.4 | 设置 → 模型 → 添加模型 → 自定义模型 | `https://geekapi.cc/v1` |
+| [WorkBuddy AI](#workbuddy-ai) | 5.8.4 | 设置 → 模型 → 添加模型 | `https://geekapi.cc` |
+| [Qoder](#qoder) | 0.4.8 | 设置 → 模型 → 添加模型 | `https://geekapi.cc` |
+| [TRAE](#trae) | 3.6.4 | 设置 → 模型 → 添加模型 → 自定义模型 | `https://geekapi.cc` |
 | [Xiaomi MiMo / MiMo Code](#mimo-code) | 26.1014.140704 | 设置 → 模型 → 添加供应商 | `https://geekapi.cc` |
-| [DeepSeek Harness](#deepseek-harness) | 0.2.0-rc.2 | 设置 → 模型 → 添加模型提供商 → 自定义模型 API | `https://geekapi.cc/v1` |
+| [DeepSeek Harness](#deepseek-harness) | 0.2.0-rc.2 | 设置 → 模型 → 添加模型提供商 → 自定义模型 API | `https://geekapi.cc` |
 
-地址应按各节填写，不要重复拼接 `/v1`、`/responses` 或 `/chat/completions`。标准接口路径见[接口文档的接入信息](/reference/#接入信息)。
+以上客户端的基础地址统一填写 `https://geekapi.cc`，无需附加 `/v1`、`/responses` 或 `/chat/completions`。直接调用 HTTP 接口时，标准接口路径见[接口文档的接入信息](/reference/#接入信息)。
 
 开始前准备好本站 API Key，以及该 Key 可用的**文本模型 ID**。桌面应用的品牌不限制你必须使用同名模型，也不表示本站一定提供该品牌的模型。API Key 的分组和权限决定实际可用模型，查询方式见[查看可用模型](#查看可用模型)。
 
@@ -369,7 +369,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 **第 4 步：填写协议、API 和模型 ID**
 
-**API 类型**选择 **Responses API**，**接口地址（Base URL）** 填写 `https://geekapi.cc/v1`。填写本站 API Key 和准确的 **Model ID**；如需多个模型，可点击 **添加 Model ID**。核对后点击 **下一步**。
+**API 类型**选择 **Responses API**，**接口地址（Base URL）** 填写 `https://geekapi.cc`。填写本站 API Key 和准确的 **Model ID**；如需多个模型，可点击 **添加 Model ID**。核对后点击 **下一步**。
 
 [![Qoder：第 4 步，Responses API、Base URL、API Key 和 Model ID](/desktop-clients/qoder-04-api.webp)](/desktop-clients/qoder-04-api.webp)
 
@@ -407,7 +407,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 **第 4 步：填写 API 并添加模型**
 
-**API 格式**选择 **OpenAI Responses API**，保持 **完整 URL**开关关闭。**自定义请求地址**填写 `https://geekapi.cc/v1`，不要以 `/` 结尾；界面会自动补上 `/responses`。
+**API 格式**选择 **OpenAI Responses API**，保持 **完整 URL**开关关闭。**自定义请求地址**填写 `https://geekapi.cc`，不要以 `/` 结尾；界面会自动补上 `/responses`。
 
 填写本站返回的 **模型 ID**，“模型展示名称”可写成 `GeekAPI / 模型ID`，**API 密钥**填写本站 Key。按需检查“高级配置”，点击 **添加模型**完成校验和保存；界面提示连通性测试会产生少量 Token 用量。
 
@@ -418,11 +418,11 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 ```text
 API 格式：OpenAI Responses API
 完整 URL：关闭
-填写地址：https://geekapi.cc/v1
-最终请求：https://geekapi.cc/v1/responses
+填写地址：https://geekapi.cc
+最终请求：https://geekapi.cc/responses
 ```
 
-如果选择 **OpenAI Chat Completions 格式**，同样填写 `https://geekapi.cc/v1`，应用自动追加 `/chat/completions`。不要在关闭“完整 URL”的情况下填写完整端点，否则可能重复拼接路径。
+如果选择 **OpenAI Chat Completions 格式**，同样填写 `https://geekapi.cc`，应用自动追加 `/chat/completions`。不要在关闭“完整 URL”的情况下填写完整端点，否则可能重复拼接路径。
 
 **第 5 步：在新任务中选用模型**
 
@@ -492,17 +492,16 @@ API 格式：OpenAI Responses API
 
 **Provider ID** 填写以小写字母开头、与已有提供商不重复的标识，例如 `geekapi` 或 `geekapi-example`；**显示名称**填写 `GeekAPI`。
 
-**API 地址**填写 `https://geekapi.cc/v1`，**API 协议**选择 **OpenAI Chat Completions**，**API 密钥**填写本站 Key。在 **模型目录**中点击 **获取可用模型**，或点击 **添加模型**手动填写该 Key 可用的模型 ID。显示名称可写成 `GeekAPI / 模型ID`。
+**API 地址**填写 `https://geekapi.cc`，**API 协议**选择 **OpenAI Chat Completions**，**API 密钥**填写本站 Key。在 **模型目录**中点击 **获取可用模型**，或点击 **添加模型**手动填写该 Key 可用的模型 ID。显示名称可写成 `GeekAPI / 模型ID`。
 
 [![DeepSeek Harness：第 4 步，Provider ID、地址、协议、密钥与模型目录](/desktop-clients/deepseek-harness-04-api.webp)](/desktop-clients/deepseek-harness-04-api.webp)
 
 ```text
 API 协议：OpenAI Chat Completions
-API 地址：https://geekapi.cc/v1
-对应接口：https://geekapi.cc/v1/chat/completions
+API 地址：https://geekapi.cc
 ```
 
-“API 地址”填写基础地址，不要填上面示例中的完整接口路径。协议菜单还提供 **OpenAI Responses** 和 **Anthropic Messages**；应按本站所选模型支持的协议选择，不能仅靠切换协议让模型获得对应能力。
+“API 地址”填写基础地址，不要附加 `/chat/completions` 等接口路径。协议菜单还提供 **OpenAI Responses** 和 **Anthropic Messages**；应按本站所选模型支持的协议选择，不能仅靠切换协议让模型获得对应能力。
 
 **第 5 步：核对模型能力并保存**
 
@@ -510,7 +509,7 @@ API 地址：https://geekapi.cc/v1
 
 [![DeepSeek Harness：第 5 步，展开模型选项填写上下文、输出及输入类型](/desktop-clients/deepseek-harness-05-capabilities.webp)](/desktop-clients/deepseek-harness-05-capabilities.webp)
 
-输入框中的 `256K`、`32K` 是占位提示，不代表模型上限。“文本”为必选输入类型；只有确认模型支持图片时才勾选“图片”。
+输入框中的 `256K`、`32K` 是占位提示，不代表模型上限。本截图以 `gpt-6.1-sol` 为例，输入类型同时勾选 **文本**和**图片**；配置其他模型时按其实际支持的输入类型选择。
 
 **第 6 步：在新会话选用模型**
 

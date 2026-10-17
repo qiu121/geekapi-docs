@@ -111,16 +111,13 @@ onUnmounted(() => {
   <dialog
     ref="dialog"
     class="image-preview"
-    aria-labelledby="image-preview-title"
+    :aria-label="description"
     aria-describedby="image-preview-hint"
     @click.self="closePreview"
     @cancel.prevent="closePreview"
   >
     <div class="image-preview__panel">
-      <header class="image-preview__header">
-        <span id="image-preview-title" :title="description">{{ description }}</span>
-        <p id="image-preview-hint">单击关闭 · 双击放大/还原 · Esc 关闭</p>
-      </header>
+      <p id="image-preview-hint" hidden>单击关闭 · 双击放大/还原 · Esc 关闭</p>
       <p v-if="failed" role="alert">图片加载失败，请关闭后重试。</p>
       <div v-else-if="source" class="image-preview__viewport" :style="zoom && { height: `${zoom.height}px` }">
         <img
@@ -179,39 +176,21 @@ html:has(.image-preview[open]) {
   background: rgb(0 0 0 / 55%);
 }
 
-.image-preview__panel {
+.image-preview [role='alert'] {
   padding: 16px;
-}
-
-.image-preview__header {
-  margin-bottom: 12px;
-}
-
-.image-preview__header > span {
-  display: block;
-  line-height: 24px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-#image-preview-hint {
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  line-height: 16px;
 }
 
 .image-preview__viewport {
   overflow: auto;
-  max-height: calc(80vh - 86px);
-  max-height: calc(80dvh - 86px);
+  max-height: calc(80vh - 2px);
+  max-height: calc(80dvh - 2px);
 }
 
 .image-preview img {
   display: block;
   max-width: 100%;
-  max-height: calc(80vh - 86px);
-  max-height: calc(80dvh - 86px);
+  max-height: calc(80vh - 2px);
+  max-height: calc(80dvh - 2px);
   margin: 0 auto;
   object-fit: contain;
   cursor: zoom-in;
