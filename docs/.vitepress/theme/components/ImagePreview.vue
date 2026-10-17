@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 
 const route = useRoute()
@@ -7,8 +7,10 @@ const dialog = ref<HTMLDialogElement>()
 const source = ref('')
 const description = ref('')
 const failed = ref(false)
+const zoom = ref<{ width: number; height: number } | null>(null)
 let content: HTMLElement | null = null
 let observer: MutationObserver | undefined
+let closeTimer: ReturnType<typeof setTimeout> | undefined
 
 function previewSource(image: HTMLImageElement) {
   if (image.closest('button, a[download]')) return
@@ -31,7 +33,7 @@ function prepareImages() {
   })
 }
 
-function openPreview(event: MouseEvent | KeyboardEvent) {
+async function openPreview(event: MouseEvent | KeyboardEvent) {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
   if (event instanceof MouseEvent && event.button !== 0) return
   if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return
@@ -47,11 +49,42 @@ function openPreview(event: MouseEvent | KeyboardEvent) {
   source.value = src
   description.value = image.alt || '图片预览'
   failed.value = false
+  zoom.value = null
+  await nextTick()
   dialog.value?.showModal()
 }
 
 function closePreview() {
+  clearTimeout(closeTimer)
+  closeTimer = undefined
   dialog.value?.close()
+  zoom.value = null
+}
+
+function onImageClick(event: MouseEvent) {
+  if (closeTimer !== undefined) {
+    toggleZoom(event)
+    return
+  }
+  // 延迟关闭以区分单击与双击，也让触屏连续轻点使用相同的交互。
+  closeTimer = setTimeout(closePreview, 500)
+}
+
+async function toggleZoom(event: MouseEvent | KeyboardEvent) {
+  clearTimeout(closeTimer)
+  closeTimer = undefined
+  if (zoom.value) {
+    zoom.value = null
+    return
+  }
+  const image = event.currentTarget as HTMLImageElement
+  const viewport = image.parentElement!
+  const bounds = image.getBoundingClientRect()
+  const x = event instanceof MouseEvent ? event.clientX - bounds.left : bounds.width / 2
+  const y = event instanceof MouseEvent ? event.clientY - bounds.top : bounds.height / 2
+  zoom.value = { width: bounds.width * 2, height: bounds.height }
+  await nextTick()
+  viewport.scrollTo(x * 2 - viewport.clientWidth / 2, y * 2 - viewport.clientHeight / 2)
 }
 
 watch(() => route.path, closePreview)
@@ -79,18 +112,35 @@ onUnmounted(() => {
     ref="dialog"
     class="image-preview"
     aria-labelledby="image-preview-title"
+    aria-describedby="image-preview-hint"
     @click.self="closePreview"
     @cancel.prevent="closePreview"
   >
     <div class="image-preview__panel">
       <header class="image-preview__header">
         <span id="image-preview-title" :title="description">{{ description }}</span>
-        <button type="button" autofocus aria-label="关闭图片预览" @click="closePreview">
-          关闭
-        </button>
+        <p id="image-preview-hint">单击关闭 · 双击放大/还原 · Esc 关闭</p>
       </header>
       <p v-if="failed" role="alert">图片加载失败，请关闭后重试。</p>
-      <img v-else-if="source" :src="source" :alt="description" @error="failed = true" />
+      <div v-else-if="source" class="image-preview__viewport" :style="zoom && { height: `${zoom.height}px` }">
+        <img
+          :src="source"
+          :alt="description"
+          :aria-label="`${description}，${zoom ? '还原' : '放大'}图片`"
+          :aria-pressed="!!zoom"
+          :class="{ 'is-zoomed': zoom }"
+          :style="zoom && { width: `${zoom.width}px` }"
+          role="button"
+          tabindex="0"
+          autofocus
+          draggable="false"
+          @click="onImageClick"
+          @dblclick.prevent
+          @keydown.enter.prevent="toggleZoom"
+          @keydown.space.prevent="toggleZoom"
+          @error="failed = true"
+        />
+      </div>
     </div>
   </dialog>
 </template>
@@ -105,7 +155,7 @@ html:has(.image-preview[open]) {
 }
 
 .vp-doc [data-image-preview]:focus-visible,
-.image-preview button:focus-visible {
+.image-preview img:focus-visible {
   outline: 2px solid var(--vp-c-text-1);
   outline-offset: 4px;
 }
@@ -134,29 +184,27 @@ html:has(.image-preview[open]) {
 }
 
 .image-preview__header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   margin-bottom: 12px;
 }
 
-.image-preview__header span {
-  flex: 1;
+.image-preview__header > span {
+  display: block;
+  line-height: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.image-preview button {
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 6px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-bg-soft);
-  font: inherit;
-  cursor: pointer;
+#image-preview-hint {
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.image-preview__viewport {
+  overflow: auto;
+  max-height: calc(80vh - 86px);
+  max-height: calc(80dvh - 86px);
 }
 
 .image-preview img {
@@ -166,5 +214,14 @@ html:has(.image-preview[open]) {
   max-height: calc(80dvh - 86px);
   margin: 0 auto;
   object-fit: contain;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.image-preview img.is-zoomed {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
 }
 </style>

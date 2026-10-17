@@ -29,7 +29,7 @@ test('全部正文图片在小窗打开，关闭后保留 URL、历史和焦点'
     expect(await preview.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
     expect(page.url()).toBe(originalUrl)
     if (index === 0) await page.screenshot({ path: testInfo.outputPath('preview-light.png') })
-    await page.getByRole('button', { name: '关闭图片预览' }).click()
+    await page.keyboard.press('Escape')
     await expect(page.getByRole('dialog')).not.toBeVisible()
     expect(await image.evaluate((img) => document.activeElement === (img.closest('a') || img))).toBe(true)
   }
@@ -38,21 +38,20 @@ test('全部正文图片在小窗打开，关闭后保留 URL、历史和焦点'
   expect(errors).toEqual([])
 })
 
-test('按钮、Esc 和遮罩都能关闭，弹窗内部点击不会关闭', async ({ page }) => {
+test('单击图片、Esc 和遮罩都能关闭，无需关闭按钮', async ({ page }) => {
   const image = page.locator('.vp-doc img[data-image-preview]').first()
   await image.click()
   const scrollY = await page.evaluate(() => window.scrollY)
-  const close = page.getByRole('button', { name: '关闭图片预览' })
-  await expect(close).toBeFocused()
+  const preview = page.locator('.image-preview img')
+  await expect(page.getByRole('button', { name: '关闭图片预览' })).toHaveCount(0)
+  await expect(preview).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.locator('.vp-doc :focus')).toHaveCount(0)
   await page.keyboard.press('Shift+Tab')
-  // WebKit 返回弹窗本身，Chromium 返回关闭按钮。
+  // 原生弹窗可将焦点返回弹窗本身或内部图片。
   await expect(page.locator('.image-preview:focus, .image-preview :focus')).toHaveCount(1)
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden')
-  await page.locator('.image-preview img').click()
-  await expect(page.getByRole('dialog')).toBeVisible()
-  await page.keyboard.press('Escape')
+  await preview.click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
   await expect(image).toBeFocused()
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollY)
@@ -62,6 +61,69 @@ test('按钮、Esc 和遮罩都能关闭，弹窗内部点击不会关闭', asyn
   await page.mouse.click(4, 4)
   await expect(page.getByRole('dialog')).not.toBeVisible()
   await expect(image).toBeFocused()
+})
+
+test('双击放大与还原，单击计时不会误关闭，键盘也可缩放', async ({ page }) => {
+  await page.locator('.vp-doc img').first().click()
+  const preview = page.locator('.image-preview img')
+  await expect(preview).toHaveJSProperty('complete', true)
+  const original = (await preview.boundingBox())!
+  const dialog = page.getByRole('dialog')
+  const dialogBounds = (await dialog.boundingBox())!
+
+  await preview.dblclick({ delay: 100 })
+  await expect(preview).toHaveAttribute('aria-pressed', 'true')
+  await page.waitForTimeout(600)
+  await expect(dialog).toBeVisible()
+  expect((await preview.boundingBox())!.width).toBeCloseTo(original.width * 2, 0)
+  expect((await dialog.boundingBox())!.height).toBeCloseTo(dialogBounds.height, 0)
+  expect(await page.locator('.image-preview__viewport').evaluate((viewport) => viewport.scrollHeight > viewport.clientHeight)).toBe(true)
+  await preview.dblclick({ delay: 100 })
+  await expect(preview).toHaveAttribute('aria-pressed', 'false')
+  await page.waitForTimeout(600)
+  await expect(dialog).toBeVisible()
+  expect((await preview.boundingBox())!.width).toBeCloseTo(original.width, 0)
+
+  await preview.press('Enter')
+  await expect(preview).toHaveAttribute('aria-pressed', 'true')
+  await preview.press('Space')
+  await expect(preview).toHaveAttribute('aria-pressed', 'false')
+  await preview.click()
+  await expect(dialog).not.toBeVisible()
+})
+
+test('关闭后重开不会继承待执行的单击或放大状态', async ({ page }) => {
+  const image = page.locator('.vp-doc img').first()
+  await image.click()
+  await page.locator('.image-preview img').click()
+  await page.keyboard.press('Escape')
+  await image.click()
+  await page.waitForTimeout(600)
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.locator('.image-preview img').dblclick()
+  await expect(page.locator('.image-preview img')).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Escape')
+  await image.click()
+  await expect(page.locator('.image-preview img')).toHaveAttribute('aria-pressed', 'false')
+})
+
+test.describe('触屏', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('连续轻点两次放大，单次轻点关闭', async ({ page }) => {
+    await page.locator('.vp-doc img').first().tap()
+    const preview = page.locator('.image-preview img')
+    const bounds = (await preview.boundingBox())!
+    const x = bounds.x + bounds.width / 2
+    const y = bounds.y + bounds.height / 2
+    await page.touchscreen.tap(x, y)
+    await page.touchscreen.tap(x, y)
+    await expect(preview).toHaveAttribute('aria-pressed', 'true')
+    await page.waitForTimeout(600)
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.touchscreen.tap(x, y)
+    await expect(page.getByRole('dialog')).not.toBeVisible()
+  })
 })
 
 test('普通图片和链接图片支持 Enter / Space，切换路由后仍可预览', async ({ page }) => {
@@ -139,7 +201,7 @@ test('图片加载失败时显示提示且可以关闭', async ({ page }) => {
   await trigger.evaluate((link: HTMLAnchorElement) => { link.href = '/missing-image.webp' })
   await trigger.click()
   await expect(page.getByRole('alert')).toHaveText('图片加载失败，请关闭后重试。')
-  await page.getByRole('button', { name: '关闭图片预览' }).click()
+  await page.mouse.click(4, 4)
   await expect(page.getByRole('dialog')).not.toBeVisible()
 })
 
@@ -161,7 +223,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
     expect(imageBounds.x + imageBounds.width).toBeLessThanOrEqual(bounds.x + bounds.width)
     expect(imageBounds.y + imageBounds.height).toBeLessThanOrEqual(bounds.y + bounds.height)
     await page.screenshot({ path: testInfo.outputPath('preview.png') })
-    await page.getByRole('button', { name: '关闭图片预览' }).click()
+    await image.click()
     await expect(dialog).not.toBeVisible()
   })
 }
