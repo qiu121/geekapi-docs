@@ -4,6 +4,8 @@
 
 该配置不会随 `gh-pages` 自动部署，修改后需单独合并、校验并重载 Caddy。
 
+全新主机使用同目录的 `compose.yaml` 独立运行，完整步骤见 [`../README.md`](../README.md)。下文的 `sub2api-caddy` 命令仅适用于当前共用入口；独立部署的校验、重载命令改用 `docker compose run` 和 `docker compose exec`，配置路径为 `/etc/caddy/docs.caddy`。
+
 ## 目录挂载
 
 | 服务器目录 | Caddy 容器目录 | 用途 |

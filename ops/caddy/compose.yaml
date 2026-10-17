@@ -1,0 +1,31 @@
+name: geekapi-docs
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: [caddy, run, --config, /etc/caddy/docs.caddy, --adapter, caddyfile]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - .:/etc/caddy:ro
+      - type: bind
+        source: /opt/geekapi-docs/live
+        target: /srv/docs
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /opt/geekapi-docs/downloads
+        target: /srv/docs-downloads
+        read_only: true
+        bind:
+          create_host_path: false
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

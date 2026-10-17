@@ -33,8 +33,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate CC Switch sync script
-        run: bash -n scripts/sync-cc-switch.sh
+      - name: Validate deployment scripts
+        run: |
+          bash -n scripts/sync-cc-switch.sh
+          bash tests/docs-update.sh
 
       - name: Build VitePress
         run: pnpm docs:build

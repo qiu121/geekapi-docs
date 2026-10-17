@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for a documentation build every two minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+RandomizedDelaySec=15s
+Persistent=true
+Unit=geekapi-docs-update.service
+
+[Install]
+WantedBy=timers.target
