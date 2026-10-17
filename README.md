@@ -26,6 +26,17 @@ pnpm docs:build
 
 安装程序等大附件不存入 Git 仓库，由生产服务器的 `/opt/geekapi-docs/downloads` 目录独立托管。
 
+## 图片预览验证
+
+正文中的普通图片、二维码和原图链接统一在预览小窗打开，支持关闭按钮、点击遮罩及 Esc 关闭，也支持用 Tab 聚焦图片后按 Enter 或空格打开。
+
+```bash
+pnpm exec playwright install --only-shell chromium webkit
+pnpm test:images
+```
+
+测试会构建生产页面，并在 Chromium 和 WebKit 中验证所有正文图片、关闭与键盘操作、页面切换、动态图片及移动端尺寸。
+
 ## CC Switch 自动同步
 
 用户手册通过 `CCSwitchDownloads` 组件读取 `/downloads/cc-switch/latest.json`，展示最新稳定版的 Windows x64 MSI 与 macOS Universal DMG。读取失败时，组件不会继续展示过期的本地安装包，而是提供官方 Release 页面入口。
