@@ -28,9 +28,7 @@ pnpm docs:build
 
 安装程序等大附件不存入 Git 仓库，由生产服务器的 `/opt/geekapi-docs/downloads` 目录独立托管。
 
-生产文档域名的 Caddy 配置保存在 `ops/caddy/docs.caddy`，对应服务器 `/opt/sub2api/Caddyfile` 中的同名站点。配置更新需要单独部署并 reload Caddy，不随 `gh-pages` 自动生效。
-
-HTML、脚本和文档图片使用 `Cache-Control: no-cache`，再次使用缓存前必须向源站验证版本；版本化安装包仍保留一小时缓存。已有旧缓存的浏览器首次访问新版时可能需要强制刷新一次。
+生产文档域名的 Caddy 配置保存在 [`ops/caddy/docs.caddy`](ops/caddy/docs.caddy)，目录挂载、缓存策略和部署验证步骤见 [`ops/caddy/README.md`](ops/caddy/README.md)。配置更新需要单独部署，不随 `gh-pages` 自动生效。
 
 ## 图片预览验证
 
