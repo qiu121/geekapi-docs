@@ -55,7 +55,7 @@ export default defineConfig({
       copyright: '© 2026 GeekAPI. All rights reserved.',
     },
     lastUpdated: {
-      text: '构建时间',
+      text: '最后更新于',
       formatOptions: {
         dateStyle: 'medium',
         timeStyle: 'short',
