@@ -1,0 +1,22 @@
+docs.geekapi.cc {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	handle_path /downloads/* {
+		root * /srv/docs-downloads
+		header Cache-Control "public, max-age=3600"
+		file_server
+	}
+
+	handle {
+		root * /srv/docs
+		header Cache-Control "no-cache"
+		try_files {path} {path}.html {path}/ /index.html
+		file_server
+	}
+}

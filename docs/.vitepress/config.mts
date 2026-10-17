@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
 
+const buildTime = Date.now()
+
 export default defineConfig({
   lang: 'zh-CN',
   title: '文档中心',
@@ -11,6 +13,7 @@ export default defineConfig({
     'content/interface-docs.md': 'reference/index.md',
   },
   lastUpdated: true,
+  transformPageData: () => ({ lastUpdated: buildTime }),
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
@@ -52,7 +55,7 @@ export default defineConfig({
       copyright: '© 2026 GeekAPI. All rights reserved.',
     },
     lastUpdated: {
-      text: '最后更新于',
+      text: '构建时间',
       formatOptions: {
         dateStyle: 'medium',
         timeStyle: 'short',

@@ -24,7 +24,13 @@ pnpm docs:build
 
 `main` 分支更新后，GitHub Actions 会构建静态文件并发布到 `gh-pages` 分支。生产服务器定时只读拉取该分支。
 
+页脚的“构建时间”来自本次 VitePress 构建启动时间，同一次构建的所有页面保持一致；开发模式显示开发服务启动时间。它不使用 Git 作者时间，也不会被安装包的同步时间覆盖。
+
 安装程序等大附件不存入 Git 仓库，由生产服务器的 `/opt/geekapi-docs/downloads` 目录独立托管。
+
+生产文档域名的 Caddy 配置保存在 `ops/caddy/docs.caddy`，对应服务器 `/opt/sub2api/Caddyfile` 中的同名站点。配置更新需要单独部署并 reload Caddy，不随 `gh-pages` 自动生效。
+
+HTML、脚本和文档图片使用 `Cache-Control: no-cache`，再次使用缓存前必须向源站验证版本；版本化安装包仍保留一小时缓存。已有旧缓存的浏览器首次访问新版时可能需要强制刷新一次。
 
 ## 图片预览验证
 
