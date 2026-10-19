@@ -251,19 +251,19 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击左下角账号，在展开的菜单中点击 **设置**。
 
-[![MiniMax Code：第 1 步，从首页账号菜单进入设置](/desktop-clients/minimax-01-home.webp)](/desktop-clients/minimax-01-home.webp)
+[![MiniMax Code：第 1 步，从首页账号菜单进入设置](../public/desktop-clients/minimax-01-home.webp)](/desktop-clients/minimax-01-home.webp)
 
 **第 2 步：打开自定义模型**
 
 在设置侧栏选择 **用量与模型**，切换到 **自定义模型**，点击 **添加模型**。
 
-[![MiniMax Code：第 2 步，用量与模型、自定义模型和添加模型入口](/desktop-clients/minimax-02-models.webp)](/desktop-clients/minimax-02-models.webp)
+[![MiniMax Code：第 2 步，用量与模型、自定义模型和添加模型入口](../public/desktop-clients/minimax-02-models.webp)](/desktop-clients/minimax-02-models.webp)
 
 **第 3 步：选择自定义提供商**
 
 展开“提供商”下拉菜单，滚动到列表底部，选择 **其他**，随后填写提供商名称 `GeekAPI`。
 
-[![MiniMax Code：第 3 步，提供商列表底部选择其他](/desktop-clients/minimax-03-provider-type.webp)](/desktop-clients/minimax-03-provider-type.webp)
+[![MiniMax Code：第 3 步，提供商列表底部选择其他](../public/desktop-clients/minimax-03-provider-type.webp)](/desktop-clients/minimax-03-provider-type.webp)
 
 **第 4 步：填写 API、添加模型并保存**
 
@@ -271,13 +271,13 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击 **自动获取**读取模型，或点击模型区域的 **添加**手动填写模型 ID。按实际能力设置上下文窗口、最大输出 Token、推理等级和支持的附件，检查后点击 **保存**。
 
-[![MiniMax Code：第 4 步，配置 Responses、根地址、密钥和模型后保存](/desktop-clients/minimax-04-api.webp)](/desktop-clients/minimax-04-api.webp)
+[![MiniMax Code：第 4 步，配置 Responses、根地址、密钥和模型后保存](../public/desktop-clients/minimax-04-api.webp)](/desktop-clients/minimax-04-api.webp)
 
 **第 5 步：返回首页选用模型**
 
 保存后确认模型处于启用状态，可在模型列表点击 **测试模型连通性**。点击 **返回应用**，新建任务，在图中标注的模型入口展开菜单，选择 GeekAPI 下的模型，再发送本章前面的测试指令。
 
-[![MiniMax Code：第 5 步，新建任务及输入框旁的模型选择入口](/desktop-clients/minimax-05-select-model.webp)](/desktop-clients/minimax-05-select-model.webp)
+[![MiniMax Code：第 5 步，新建任务及输入框旁的模型选择入口](../public/desktop-clients/minimax-05-select-model.webp)](/desktop-clients/minimax-05-select-model.webp)
 
 **注意：** “M Plan”和自定义模型是不同的模型来源。添加 GeekAPI 后仍要在会话中选择对应模型。若只看到 API Key、看不到接口地址，检查提供商是否选成了预设厂商，应选择“其他”。
 
@@ -289,13 +289,13 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击首页左下角的齿轮 **设置**。
 
-[![Kimi Code：第 1 步，首页左下角的设置入口](/desktop-clients/kimi-01-home.webp)](/desktop-clients/kimi-01-home.webp)
+[![Kimi Code：第 1 步，首页左下角的设置入口](../public/desktop-clients/kimi-01-home.webp)](/desktop-clients/kimi-01-home.webp)
 
 **第 2 步：添加模型供应商**
 
 在设置侧栏点击 **模型供应商**，再点击 **添加供应商**。如果已经添加 GeekAPI，可直接点击对应行编辑。
 
-[![Kimi Code：第 2 步，模型供应商与添加供应商入口](/desktop-clients/kimi-02-providers.webp)](/desktop-clients/kimi-02-providers.webp)
+[![Kimi Code：第 2 步，模型供应商与添加供应商入口](../public/desktop-clients/kimi-02-providers.webp)](/desktop-clients/kimi-02-providers.webp)
 
 **第 3 步：填写 API 与模型并保存**
 
@@ -303,13 +303,13 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击 **获取模型列表**，或点击 **添加模型**手动填写。每行的“模型 ID”和“上下文”是必填项，“显示名”可选；上下文填写所选模型支持的 Token 数。核对后点击 **保存**。
 
-[![Kimi Code：第 3 步，OpenAI 协议、Base URL、模型列表及保存按钮](/desktop-clients/kimi-03-api.webp)](/desktop-clients/kimi-03-api.webp)
+[![Kimi Code：第 3 步，OpenAI 协议、Base URL、模型列表及保存按钮](../public/desktop-clients/kimi-03-api.webp)](/desktop-clients/kimi-03-api.webp)
 
 **第 4 步：在新会话选用模型**
 
 关闭设置，创建新会话并选择工作区。点击输入框旁的模型菜单，在 **GeekAPI** 分组中选中模型，再发送测试指令。
 
-[![Kimi Code：第 4 步，首页模型菜单中的 GeekAPI 分组](/desktop-clients/kimi-04-select-model.webp)](/desktop-clients/kimi-04-select-model.webp)
+[![Kimi Code：第 4 步，首页模型菜单中的 GeekAPI 分组](../public/desktop-clients/kimi-04-select-model.webp)](/desktop-clients/kimi-04-select-model.webp)
 
 **注意：** “Kimi 订阅”是内置供应商，自定义 GeekAPI 应添加在“自定义供应商”区域。客户端登录状态或 Kimi 会员状态不能代替本站 API Key；模型显示名也不能代替模型 ID。
 
@@ -321,13 +321,13 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击左下角账号，再点击菜单中的 **设置**。本版本会打开独立的设置窗口。
 
-[![WorkBuddy AI：第 1 步，首页账号菜单和设置入口](/desktop-clients/workbuddy-01-home.webp)](/desktop-clients/workbuddy-01-home.webp)
+[![WorkBuddy AI：第 1 步，首页账号菜单和设置入口](../public/desktop-clients/workbuddy-01-home.webp)](/desktop-clients/workbuddy-01-home.webp)
 
 **第 2 步：添加自定义模型**
 
 在设置窗口左侧选择 **模型**，点击“自定义模型”区域的 **添加模型**。
 
-[![WorkBuddy AI：第 2 步，独立设置窗口中的模型页](/desktop-clients/workbuddy-02-models.webp)](/desktop-clients/workbuddy-02-models.webp)
+[![WorkBuddy AI：第 2 步，独立设置窗口中的模型页](../public/desktop-clients/workbuddy-02-models.webp)](/desktop-clients/workbuddy-02-models.webp)
 
 **第 3 步：填写 API、测试并保存**
 
@@ -335,13 +335,13 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 在“高级配置”中按实际能力选择工具调用、图片输入和思考模式等选项；普通 OpenAI 兼容接入无需开启“自定义协议”。点击 **测试连接**，检查结果后点击 **保存**。
 
-[![WorkBuddy AI：第 3 步，自定义供应商、接口地址、模型 ID、测试连接和保存](/desktop-clients/workbuddy-03-api.webp)](/desktop-clients/workbuddy-03-api.webp)
+[![WorkBuddy AI：第 3 步，自定义供应商、接口地址、模型 ID、测试连接和保存](../public/desktop-clients/workbuddy-03-api.webp)](/desktop-clients/workbuddy-03-api.webp)
 
 **第 4 步：返回主窗口选用模型**
 
 关闭设置窗口，新建任务，展开输入框右下方的模型菜单，在 **自定义模型** 分组中选中刚配置的模型，再发送测试指令。
 
-[![WorkBuddy AI：第 4 步，首页模型菜单中的自定义模型](/desktop-clients/workbuddy-04-select-model.webp)](/desktop-clients/workbuddy-04-select-model.webp)
+[![WorkBuddy AI：第 4 步，首页模型菜单中的自定义模型](../public/desktop-clients/workbuddy-04-select-model.webp)](/desktop-clients/workbuddy-04-select-model.webp)
 
 **注意：** 表单写的是“模型名称”，这里实际需要模型参数值，例如本站返回的 `gpt-6-astra`，不能填写 `GeekAPI` 或自取的中文名称。如果界面明确要求完整接口地址，请按该版本提示和[接口文档](/reference/#文本生成-chat-completions)核对。
 
@@ -353,31 +353,31 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击左下角用户菜单，选择 **设置**。
 
-[![Qoder：第 1 步，首页用户菜单中的设置](/desktop-clients/qoder-01-home.webp)](/desktop-clients/qoder-01-home.webp)
+[![Qoder：第 1 步，首页用户菜单中的设置](../public/desktop-clients/qoder-01-home.webp)](/desktop-clients/qoder-01-home.webp)
 
 **第 2 步：打开模型管理**
 
 在设置侧栏选择 **模型**，点击右上角的 **添加模型**。
 
-[![Qoder：第 2 步，模型设置和添加模型按钮](/desktop-clients/qoder-02-models.webp)](/desktop-clients/qoder-02-models.webp)
+[![Qoder：第 2 步，模型设置和添加模型按钮](../public/desktop-clients/qoder-02-models.webp)](/desktop-clients/qoder-02-models.webp)
 
 **第 3 步：选择兼容供应商**
 
 展开供应商下拉菜单，在底部“自定义”分组选择 **OpenAI Compatible**。
 
-[![Qoder：第 3 步，自定义分组中的 OpenAI Compatible](/desktop-clients/qoder-03-provider-type.webp)](/desktop-clients/qoder-03-provider-type.webp)
+[![Qoder：第 3 步，自定义分组中的 OpenAI Compatible](../public/desktop-clients/qoder-03-provider-type.webp)](/desktop-clients/qoder-03-provider-type.webp)
 
 **第 4 步：填写协议、API 和模型 ID**
 
 **API 类型**选择 **Responses API**，**接口地址（Base URL）** 填写 `https://geekapi.cc`。填写本站 API Key 和准确的 **Model ID**；如需多个模型，可点击 **添加 Model ID**。核对后点击 **下一步**。
 
-[![Qoder：第 4 步，Responses API、Base URL、API Key 和 Model ID](/desktop-clients/qoder-04-api.webp)](/desktop-clients/qoder-04-api.webp)
+[![Qoder：第 4 步，Responses API、Base URL、API Key 和 Model ID](../public/desktop-clients/qoder-04-api.webp)](/desktop-clients/qoder-04-api.webp)
 
 **第 5 步：配置模型能力并校验保存**
 
 核对显示名称、支持的上下文窗口和默认上下文窗口，按模型能力选择“视觉”和“思考模式”。界面默认的 `200K` 不代表模型的服务端上限。填写完整后点击 **校验并添加模型**。
 
-[![Qoder：第 5 步，模型能力及校验并添加模型按钮](/desktop-clients/qoder-05-capabilities.webp)](/desktop-clients/qoder-05-capabilities.webp)
+[![Qoder：第 5 步，模型能力及校验并添加模型按钮](../public/desktop-clients/qoder-05-capabilities.webp)](/desktop-clients/qoder-05-capabilities.webp)
 
 校验成功后返回任务页面，在模型菜单中选择新增模型，再发送测试指令。
 
@@ -391,19 +391,19 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 点击左下角账号，选择 **设置**。
 
-[![TRAE：第 1 步，首页账号菜单和设置入口](/desktop-clients/trae-01-home.webp)](/desktop-clients/trae-01-home.webp)
+[![TRAE：第 1 步，首页账号菜单和设置入口](../public/desktop-clients/trae-01-home.webp)](/desktop-clients/trae-01-home.webp)
 
 **第 2 步：进入模型管理**
 
 在设置侧栏选择 **模型**，点击 **添加模型**。
 
-[![TRAE：第 2 步，模型页与添加模型按钮](/desktop-clients/trae-02-models.webp)](/desktop-clients/trae-02-models.webp)
+[![TRAE：第 2 步，模型页与添加模型按钮](../public/desktop-clients/trae-02-models.webp)](/desktop-clients/trae-02-models.webp)
 
 **第 3 步：选择自定义模型**
 
 展开供应商列表，选择顶部的 **自定义模型**。
 
-[![TRAE：第 3 步，供应商列表中的自定义模型](/desktop-clients/trae-03-provider-type.webp)](/desktop-clients/trae-03-provider-type.webp)
+[![TRAE：第 3 步，供应商列表中的自定义模型](../public/desktop-clients/trae-03-provider-type.webp)](/desktop-clients/trae-03-provider-type.webp)
 
 **第 4 步：填写 API 并添加模型**
 
@@ -411,7 +411,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 填写本站返回的 **模型 ID**，“模型展示名称”可写成 `GeekAPI / 模型ID`，**API 密钥**填写本站 Key。按需检查“高级配置”，点击 **添加模型**完成校验和保存；界面提示连通性测试会产生少量 Token 用量。
 
-[![TRAE：第 4 步，Responses 协议、地址、模型 ID、密钥和添加模型按钮](/desktop-clients/trae-04-api.webp)](/desktop-clients/trae-04-api.webp)
+[![TRAE：第 4 步，Responses 协议、地址、模型 ID、密钥和添加模型按钮](../public/desktop-clients/trae-04-api.webp)](/desktop-clients/trae-04-api.webp)
 
 **地址示例：**
 
@@ -428,7 +428,7 @@ API 格式：OpenAI Responses API
 
 返回应用，打开输入框旁的模型菜单，在 **自定义模型** 分组中选择 GeekAPI 模型，再发送测试指令。模型在菜单中的名称由“模型展示名称”决定。
 
-[![TRAE：第 5 步，首页模型菜单中的 GeekAPI 模型](/desktop-clients/trae-05-select-model.webp)](/desktop-clients/trae-05-select-model.webp)
+[![TRAE：第 5 步，首页模型菜单中的 GeekAPI 模型](../public/desktop-clients/trae-05-select-model.webp)](/desktop-clients/trae-05-select-model.webp)
 
 ### Xiaomi MiMo / MiMo Code {#mimo-code}
 
@@ -438,31 +438,31 @@ API 格式：OpenAI Responses API
 
 点击左下角账号，在菜单中选择 **设置**。
 
-[![Xiaomi MiMo：第 1 步，首页账号菜单中的设置](/desktop-clients/mimo-01-home.webp)](/desktop-clients/mimo-01-home.webp)
+[![Xiaomi MiMo：第 1 步，首页账号菜单中的设置](../public/desktop-clients/mimo-01-home.webp)](/desktop-clients/mimo-01-home.webp)
 
 **第 2 步：添加供应商并填写 API**
 
 在设置侧栏选择 **模型**，点击 **添加供应商**。供应商 ID 可填写 `geekapi`，名称可填写 `GeekAPI`。**接口地址**填写 `https://geekapi.cc`，**接口协议**选择 **/responses (OpenAI格式)**，API Key 填写本站 Key。
 
-[![Xiaomi MiMo：第 2 步，添加供应商、根地址、Responses 协议与密钥](/desktop-clients/mimo-02-providers.webp)](/desktop-clients/mimo-02-providers.webp)
+[![Xiaomi MiMo：第 2 步，添加供应商、根地址、Responses 协议与密钥](../public/desktop-clients/mimo-02-providers.webp)](/desktop-clients/mimo-02-providers.webp)
 
 **第 3 步：添加或编辑模型**
 
 向下滚动到“模型列表”，点击 **添加模型**；已有模型可点击右侧编辑按钮。填写模型 ID、展示名、上下文和输出上限，按实际能力选择输入类型，先点击弹窗中的 **保存**。
 
-[![Xiaomi MiMo：第 3 步，模型 ID、展示名、能力参数和模型保存按钮](/desktop-clients/mimo-03-model.webp)](/desktop-clients/mimo-03-model.webp)
+[![Xiaomi MiMo：第 3 步，模型 ID、展示名、能力参数和模型保存按钮](../public/desktop-clients/mimo-03-model.webp)](/desktop-clients/mimo-03-model.webp)
 
 **第 4 步：检查连接并保存供应商**
 
 点击 **测试连接**，检查状态和返回的模型数量；核对模型列表后，再点击供应商区域底部的 **保存**。返回的模型数量取决于 API Key 的权限。
 
-[![Xiaomi MiMo：第 4 步，测试连接、模型列表和供应商保存按钮](/desktop-clients/mimo-04-save.webp)](/desktop-clients/mimo-04-save.webp)
+[![Xiaomi MiMo：第 4 步，测试连接、模型列表和供应商保存按钮](../public/desktop-clients/mimo-04-save.webp)](/desktop-clients/mimo-04-save.webp)
 
 **第 5 步：在会话中选用模型**
 
 关闭设置，打开输入框旁的模型菜单，在 **geekapi** 分组中选择模型，再发送测试指令。
 
-[![Xiaomi MiMo：第 5 步，首页模型菜单中的 geekapi 分组](/desktop-clients/mimo-05-select-model.webp)](/desktop-clients/mimo-05-select-model.webp)
+[![Xiaomi MiMo：第 5 步，首页模型菜单中的 geekapi 分组](../public/desktop-clients/mimo-05-select-model.webp)](/desktop-clients/mimo-05-select-model.webp)
 
 **注意：** 若对话仍提示“未开通会员或会员已到期”，先核对当前是否选中了官方内置模型，再切换到自定义 GeekAPI 模型；客户端会员与本站余额分别管理。
 
@@ -474,19 +474,19 @@ API 格式：OpenAI Responses API
 
 点击左下角账号菜单，选择 **设置**。
 
-[![DeepSeek Harness：第 1 步，首页账号菜单中的设置入口](/desktop-clients/deepseek-harness-01-home.webp)](/desktop-clients/deepseek-harness-01-home.webp)
+[![DeepSeek Harness：第 1 步，首页账号菜单中的设置入口](../public/desktop-clients/deepseek-harness-01-home.webp)](/desktop-clients/deepseek-harness-01-home.webp)
 
 **第 2 步：添加模型提供商**
 
 在设置侧栏选择 **模型**，点击 **添加模型提供商**。已有配置可以点击对应提供商旁的 **编辑**。
 
-[![DeepSeek Harness：第 2 步，模型设置和添加模型提供商按钮](/desktop-clients/deepseek-harness-02-providers.webp)](/desktop-clients/deepseek-harness-02-providers.webp)
+[![DeepSeek Harness：第 2 步，模型设置和添加模型提供商按钮](../public/desktop-clients/deepseek-harness-02-providers.webp)](/desktop-clients/deepseek-harness-02-providers.webp)
 
 **第 3 步：切换到自定义 API**
 
 在添加窗口底部点击 **自定义模型 API**，进入可填写地址的表单。
 
-[![DeepSeek Harness：第 3 步，自定义模型 API 入口](/desktop-clients/deepseek-harness-03-provider-type.webp)](/desktop-clients/deepseek-harness-03-provider-type.webp)
+[![DeepSeek Harness：第 3 步，自定义模型 API 入口](../public/desktop-clients/deepseek-harness-03-provider-type.webp)](/desktop-clients/deepseek-harness-03-provider-type.webp)
 
 **第 4 步：填写 API 与模型目录**
 
@@ -494,7 +494,7 @@ API 格式：OpenAI Responses API
 
 **API 地址**填写 `https://geekapi.cc`，**API 协议**选择 **OpenAI Chat Completions**，**API 密钥**填写本站 Key。在 **模型目录**中点击 **获取可用模型**，或点击 **添加模型**手动填写该 Key 可用的模型 ID。显示名称可写成 `GeekAPI / 模型ID`。
 
-[![DeepSeek Harness：第 4 步，Provider ID、地址、协议、密钥与模型目录](/desktop-clients/deepseek-harness-04-api.webp)](/desktop-clients/deepseek-harness-04-api.webp)
+[![DeepSeek Harness：第 4 步，Provider ID、地址、协议、密钥与模型目录](../public/desktop-clients/deepseek-harness-04-api.webp)](/desktop-clients/deepseek-harness-04-api.webp)
 
 ```text
 API 协议：OpenAI Chat Completions
@@ -507,7 +507,7 @@ API 地址：https://geekapi.cc
 
 点击模型行右侧的 **模型选项**箭头，展开上下文窗口、最大输出 token 数和输入类型。按实际能力设置，不确定的可选项先保持默认。完成后滚动到表单底部，点击第 4 步图中标注的 **创建提供商**保存。
 
-[![DeepSeek Harness：第 5 步，展开模型选项填写上下文、输出及输入类型](/desktop-clients/deepseek-harness-05-capabilities.webp)](/desktop-clients/deepseek-harness-05-capabilities.webp)
+[![DeepSeek Harness：第 5 步，展开模型选项填写上下文、输出及输入类型](../public/desktop-clients/deepseek-harness-05-capabilities.webp)](/desktop-clients/deepseek-harness-05-capabilities.webp)
 
 输入框中的 `256K`、`32K` 是占位提示，不代表模型上限。本截图以 `gpt-6.1-sol` 为例，输入类型同时勾选 **文本**和**图片**；配置其他模型时按其实际支持的输入类型选择。
 
@@ -515,7 +515,7 @@ API 地址：https://geekapi.cc
 
 关闭设置并新建会话，点击输入框旁的当前模型，再进入 **模型** 菜单，搜索并选择 GeekAPI 下的模型。发送本章前面的测试指令，并到本站使用记录核对请求。
 
-[![DeepSeek Harness：第 6 步，在首页模型菜单中搜索 GeekAPI 模型](/desktop-clients/deepseek-harness-06-select-model.webp)](/desktop-clients/deepseek-harness-06-select-model.webp)
+[![DeepSeek Harness：第 6 步，在首页模型菜单中搜索 GeekAPI 模型](../public/desktop-clients/deepseek-harness-06-select-model.webp)](/desktop-clients/deepseek-harness-06-select-model.webp)
 
 已有配置可在 **设置 → 模型**中点击提供商旁的 **编辑**，展开 **自定义设置**后修改 API 地址、协议和模型目录。列表显示“API 密钥已配置”时，不要仅因编辑框为空就判断密钥丢失。
 
