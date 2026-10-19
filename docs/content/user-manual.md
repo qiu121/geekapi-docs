@@ -54,6 +54,17 @@ brew upgrade --cask cc-switch
 
 能够正常显示账户余额，说明 GeekAPI 配置已经生效。
 
+### 推荐安装的 Skills（可选）
+
+以下工具不是使用 GeekAPI 的必需项。如果你使用支持 Skills 的 AI 编程助手，可按需安装：
+
+| Skill | 适用场景 | 项目地址 |
+| --- | --- | --- |
+| Ponytail | 约束编程助手采用最小完整改动，减少无关代码和过度设计。 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| Lark CLI Skills | 让编程助手操作飞书/Lark 的消息、文档、日历、任务等能力。 | [larksuite/cli](https://github.com/larksuite/cli) |
+| cua-driver | 让编程助手操作桌面应用和浏览器，完成点击、输入、窗口切换等界面自动化任务。 | [trycua/cua](https://github.com/trycua/cua/tree/main/libs/cua-driver) |
+| frontend-design | 为网页、组件和应用界面提供设计指导，改善布局、配色、排版与交互效果。 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+
 ## 二、账户与余额
 
 ### 注册账号
