@@ -3,3 +3,11 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  # 仅放行已验证的安全补丁，保留其他版本的发布冷却期。
+  - vite@6.4.5
+
+overrides:
+  # VitePress 1.x 依赖 Vite 5；上游稳定版内置安全版本后移除此覆盖。
+  'vitepress>vite': ^6.4.5
