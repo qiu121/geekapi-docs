@@ -23,7 +23,7 @@ sidebar: false
 
 ### 安装并配置 CC Switch
 
-本手册中的 Codex CLI、Codex Desktop 使用 CC Switch 保存、切换并应用 GeekAPI 配置。MiniMax Code、Kimi Code、WorkBuddy AI、Qoder、TRAE、Xiaomi MiMo 和 DeepSeek Harness 则直接在应用内配置，无需先安装 CC Switch。
+本手册中的 Codex CLI、Codex Desktop 使用 CC Switch 保存、切换并应用 GeekAPI 配置。MiniMax Code、Kimi Code、WorkBuddy AI、Qoder、TRAE、Xiaomi MiMo、DeepSeek Harness 和 ZCode 则直接在应用内配置，无需先安装 CC Switch。
 
 <CCSwitchDownloads />
 
@@ -161,7 +161,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 
 ### 桌面客户端接入速查
 
-以下七款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
+以下八款均为桌面应用。下文以 macOS 界面说明接入步骤，其他系统或版本的菜单位置可能不同。
 
 按“首页 → 设置 → API 与模型 → 保存 → 会话选用”完成配置。红框标出关键操作位置，具体说明见各步骤正文，**点击截图可查看大图**。
 
@@ -174,6 +174,7 @@ CC Switch 是配置管理工具；实际对话在客户端中完成。请按下�
 | [TRAE](#trae) | 3.6.4 | 设置 → 模型 → 添加模型 → 自定义模型 | `https://geekapi.cc` |
 | [Xiaomi MiMo / MiMo Code](#mimo-code) | 26.1014.140704 | 设置 → 模型 → 添加供应商 | `https://geekapi.cc` |
 | [DeepSeek Harness](#deepseek-harness) | 0.2.0-rc.2 | 设置 → 模型 → 添加模型提供商 → 自定义模型 API | `https://geekapi.cc` |
+| [ZCode](#zcode) | 3.16.3 | 设置 → 模型设置 → 添加供应商 → 创建自定义供应商 | `https://geekapi.cc` |
 
 以上客户端的基础地址统一填写 `https://geekapi.cc`，无需附加 `/v1`、`/responses` 或 `/chat/completions`。直接调用 HTTP 接口时，标准接口路径见[接口文档的接入信息](/reference/#接入信息)。
 
@@ -529,6 +530,65 @@ API 地址：https://geekapi.cc
 
 已有配置可在 **设置 → 模型**中点击提供商旁的 **编辑**，展开 **自定义设置**后修改 API 地址、协议和模型目录。列表显示“API 密钥已配置”时，不要仅因编辑框为空就判断密钥丢失。
 
+### ZCode {#zcode}
+
+以下步骤适用于 **ZCode 3.16.3** 桌面版，官方使用指南：[ZCode 产品文档](https://zcode.z.ai/cn/docs/welcome)。
+
+**第 1 步：从首页进入设置**
+
+点击首页左下角的齿轮 **设置**。
+
+[![ZCode：第 1 步，首页左下角的设置入口](../public/desktop-clients/zcode-01-home.webp)](/desktop-clients/zcode-01-home.webp)
+
+**第 2 步：添加模型供应商**
+
+在设置侧栏选择 **模型设置**，点击右上角 **添加供应商**。
+
+[![ZCode：第 2 步，模型设置与添加供应商按钮](../public/desktop-clients/zcode-02-providers.webp)](/desktop-clients/zcode-02-providers.webp)
+
+**第 3 步：创建自定义供应商**
+
+在“其他”分组中点击 **创建自定义供应商**。已有 GeekAPI 配置时，可直接在左侧“自定义供应商”中选择对应条目。
+
+[![ZCode：第 3 步，其他分组中的创建自定义供应商入口](../public/desktop-clients/zcode-03-provider-type.webp)](/desktop-clients/zcode-03-provider-type.webp)
+
+**第 4 步：填写 API 地址、协议与密钥**
+
+新条目默认名为“新供应商”，可通过详情右上角 **更多 → 重命名**改为 `GeekAPI`。**Base URL**填写 `https://geekapi.cc`，**API 格式**选择 **Responses (/responses)**，**API Key**填写本站 Key，并保持供应商开关开启。
+
+```text
+供应商名称：GeekAPI
+Base URL：https://geekapi.cc
+API 格式：Responses (/responses)
+API Key：本站生成的 API Key
+```
+
+基础地址无需附加 `/v1` 或 `/responses`。若所选模型使用 Chat Completions 协议，将 **API 格式**改为 **Chat Completions (/chat/completions)**，基础地址仍填写 `https://geekapi.cc`。
+
+[![ZCode：第 4 步，GeekAPI 根地址、Responses 协议、隐藏的密钥与添加模型入口](../public/desktop-clients/zcode-04-api.webp)](/desktop-clients/zcode-04-api.webp)
+
+**第 5 步：添加或编辑模型并保存**
+
+在“模型列表”右侧点击 **添加模型**，填写本站可用的准确 **模型 ID**；已有模型可点击该行的铅笔图标 **编辑模型配置**。
+
+先保留 **智能配置**的默认设置，核对上下文窗口和最大输出 Token。需要调整输入类型、模型能力或推理等级时，展开 **高级配置**，按所选模型实际支持的能力填写，再点击 **保存**。界面中的占位值和勾选项不代表所有模型都支持这些能力。
+
+[![ZCode：第 5 步，模型 ID、智能配置、高级能力与保存按钮](../public/desktop-clients/zcode-05-model.webp)](/desktop-clients/zcode-05-model.webp)
+
+返回列表后，确认供应商和模型的开关均已开启。模型行的 **测试模型**按钮可用于检查连接，测试可能产生少量用量。
+
+**第 6 步：在新任务中选用 GeekAPI 模型**
+
+点击 **返回工作区**并新建任务，打开输入框右下角的模型菜单，再展开菜单顶部的 **供应商**，选择 **GeekAPI**。
+
+[![ZCode：第 6 步，在新任务的模型菜单中选择 GeekAPI 供应商](../public/desktop-clients/zcode-06-select-provider.webp)](/desktop-clients/zcode-06-select-provider.webp)
+
+回到模型菜单，选中 GeekAPI 下的模型，按需调整思考强度。随后发送本章前面的测试指令，并到本站“使用记录”核对请求时间和模型。
+
+[![ZCode：第 6 步，GeekAPI 供应商下的模型与思考强度](../public/desktop-clients/zcode-07-select-model.webp)](/desktop-clients/zcode-07-select-model.webp)
+
+**注意：** 在模型菜单中同时核对供应商和模型 ID。只添加供应商、未添加模型，或关闭了供应商、模型开关，都可能导致会话中无法选用对应模型；Z.ai、Start Plan 等内置套餐与本站 API Key 分别管理。
+
 ### Codex CLI
 
 Codex CLI 是 OpenAI 官方推出的终端编程工具，支持 macOS、Linux 和 Windows。请通过以下官方入口了解和下载：
@@ -649,7 +709,7 @@ grok --version
 | 并发问题               | 默认并发为10，订阅套餐会有更高的 并发数                                 |
 | 网站短时间内自动退出   | 开发人员专门配置的安全设置，防止异地登录。你可能ip有变化或者使用VPN     |
 | CC Switch 切换后不生效 | 确认点击了“应用”，关闭并重新打开客户端，检查客户端是否读取了正确配置。  |
-| 桌面客户端找不到 Base URL | 进入“自定义模型/供应商”；MiniMax 选择“其他”，Qoder 选择“OpenAI Compatible”，TRAE 选择“自定义模型”，DeepSeek Harness 选择“自定义模型 API”（编辑已有配置时展开“自定义设置”）。 |
+| 桌面客户端找不到 Base URL | 进入“自定义模型/供应商”；MiniMax 选择“其他”，Qoder 选择“OpenAI Compatible”，TRAE 选择“自定义模型”，DeepSeek Harness 选择“自定义模型 API”（编辑已有配置时展开“自定义设置”），ZCode 选择“创建自定义供应商”。 |
 | 模型列表能获取，但对话失败 | 检查会话选中的模型、API 协议、Key 的文本分组权限；获取列表不等于生成或工具调用成功。 |
 | 配好 GeekAPI 仍提示官方会员不足 | 在当前会话的模型菜单中切换到自定义供应商下的模型；客户端会员与本站余额是两套账户。 |
 | 上下文或思考参数报错 | 按所选模型支持范围设置，不要照抄截图中的 Token 上限、推理等级或附件能力。 |
