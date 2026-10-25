@@ -686,7 +686,7 @@ grok --version
   <div class="contact-qrcode">
     <strong>微信群</strong>
     <img
-      src="../assets/c5f3a8e2-7b1d-4f6a-9c2e-8d4b6a1f0e73.png"
+      src="../assets/c1a2b3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d.png"
       alt="微信群二维码"
     />
   </div>
