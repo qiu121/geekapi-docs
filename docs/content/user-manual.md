@@ -746,7 +746,7 @@ grok --version
   <div class="contact-qrcode">
     <strong>微信群</strong>
     <img
-      src="../assets/wechat-group-qr-2026-11-17.png"
+      src="../assets/wechat-group-qr-2026-12-04.png"
       alt="微信群二维码"
     />
   </div>
